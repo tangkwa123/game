@@ -169,6 +169,7 @@ input.code { text-transform: uppercase; letter-spacing: .4em; text-align: center
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #000c; color: #fff; padding: 10px 18px; border-radius: 99px; z-index: 99; font-size: .95rem; max-width: 90vw; text-align: center; }
 .banner { background: #4a1630; border: 1px solid var(--accent2); border-radius: 12px; padding: 8px 12px; font-size: .9rem; margin: 8px 0; text-align: center; }
 .footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 30px; }
+.rolebox { margin: 8px auto 4px; background: rgba(0, 0, 0, .25); border-radius: 10px; padding: 5px 12px; display: inline-block; }
 
 </style>
 </head>
@@ -2650,38 +2651,38 @@ var qrcode = function() {
 // Locations and helper text for "ใครคือสายลับ?"
 window.SPY_DATA = {
   locations: [
-    ['🛶', 'ตลาดน้ำ'],
-    ['🥓', 'ร้านหมูกระทะ'],
-    ['🎡', 'งานวัด'],
-    ['🎤', 'ร้านคาราโอเกะ'],
-    ['🌊', 'สวนน้ำ'],
-    ['💈', 'ร้านตัดผม'],
-    ['🥊', 'เวทีมวยไทย'],
-    ['📚', 'ห้องสมุด'],
-    ['🦒', 'สวนสัตว์'],
-    ['🏪', 'ร้านสะดวกซื้อ'],
-    ['🎸', 'คอนเสิร์ตกลางแจ้ง'],
-    ['💒', 'งานแต่งงาน'],
-    ['🏋️', 'ฟิตเนส'],
-    ['☕', 'คาเฟ่'],
-    ['🍿', 'โรงหนัง'],
-    ['🚇', 'สถานีรถไฟฟ้า'],
-    ['📝', 'ห้องสอบ'],
-    ['⛺', 'ลานกางเต็นท์'],
-    ['💆', 'ร้านนวดแผนไทย'],
-    ['🌙', 'ตลาดนัดกลางคืน'],
-    ['🧺', 'ร้านซักผ้าหยอดเหรียญ'],
-    ['🎢', 'สวนสนุก'],
-    ['🦷', 'คลินิกทำฟัน'],
-    ['🎳', 'โบว์ลิ่ง'],
-    ['🏛️', 'พิพิธภัณฑ์'],
-    ['🐄', 'ฟาร์มโคนม'],
-    ['🕹️', 'ร้านเกม'],
-    ['🌾', 'ทุ่งนา'],
-    ['🍜', 'ฟู้ดคอร์ทในห้าง'],
-    ['🚌', 'รถทัวร์ต่างจังหวัด'],
-    ['🏸', 'สนามแบดมินตัน'],
-    ['🐠', 'อควาเรียม'],
+    ['🛶', 'ตลาดน้ำ', ['แม่ค้าก๋วยเตี๋ยวเรือ', 'คนพายเรือรับจ้าง', 'นักท่องเที่ยวต่างชาติ', 'ช่างภาพถ่ายพรีเวดดิ้ง', 'ป้าขายผลไม้', 'ไกด์ทัวร์', 'เด็กให้อาหารปลา']],
+    ['🥓', 'ร้านหมูกระทะ', ['เจ้าของร้าน', 'เด็กเสิร์ฟเติมถ่าน', 'คนปิ้งประจำโต๊ะ', 'สายกินผักไม่กินหมู', 'พนักงานบริษัทเลี้ยงรุ่น', 'นักศึกษาหารค่าอาหาร', 'คนคุมบิล']],
+    ['🎡', 'งานวัด', ['คนขายลูกโป่ง', 'พิธีกรรำวง', 'เด็กปาโป่ง', 'คนคุมม้าหมุน', 'แม่ค้าสายไหม', 'หมอดูไพ่', 'ลุงขายลอตเตอรี่']],
+    ['🎤', 'ร้านคาราโอเกะ', ['นักร้องเสียงเพี้ยน', 'คนเลือกเพลงไม่ปล่อยไมค์', 'พนักงานยกถาดน้ำ', 'คนนั่งตบแทมบูรีน', 'เจ้าของวันเกิด', 'คนหลับบนโซฟา', 'คนจองห้อง']],
+    ['🌊', 'สวนน้ำ', ['ไลฟ์การ์ด', 'เด็กเล่นสไลเดอร์', 'พ่อเฝ้าของ', 'แม่ทาครีมกันแดด', 'พนักงานเก็บห่วงยาง', 'วัยรุ่นถ่ายคอนเทนต์', 'คนขายไอศกรีม']],
+    ['💈', 'ร้านตัดผม', ['ช่างตัดผม', 'ลูกค้าขาประจำ', 'เด็กสระผม', 'ลูกค้าเอารูปดาราไปให้ดู', 'คนรอคิวอ่านนิตยสาร', 'เจ้าของร้าน', 'ลูกค้ามาย้อมสีผม']],
+    ['🥊', 'เวทีมวยไทย', ['นักมวยมุมแดง', 'นักมวยมุมน้ำเงิน', 'กรรมการบนเวที', 'พี่เลี้ยงนักมวย', 'นักพากย์', 'คนเป่าปี่ชวา', 'แฟนมวยข้างเวที']],
+    ['📚', 'ห้องสมุด', ['บรรณารักษ์', 'นักศึกษาอ่านหนังสือสอบ', 'คนมาเป่าแอร์', 'เด็กทำรายงาน', 'คุณลุงอ่านหนังสือพิมพ์', 'คนยืมหนังสือเกินกำหนด', 'อาสาสมัครจัดชั้นหนังสือ']],
+    ['🦒', 'สวนสัตว์', ['ผู้ดูแลยีราฟ', 'สัตวแพทย์', 'เด็กทัศนศึกษา', 'ครูพาเด็กมาเที่ยว', 'คนขายอาหารสัตว์', 'ช่างภาพสัตว์', 'คนขับรถราง']],
+    ['🏪', 'ร้านสะดวกซื้อ', ['พนักงานแคชเชียร์', 'คนมาซื้อของตอนตีสอง', 'พนักงานเติมของ', 'คนมาจ่ายบิล', 'นักเรียนซื้อขนม', 'ไรเดอร์รับออเดอร์', 'ผู้จัดการสาขา']],
+    ['🎸', 'คอนเสิร์ตกลางแจ้ง', ['นักร้องนำ', 'มือกลอง', 'การ์ดหน้าเวที', 'แฟนคลับแถวหน้า', 'ช่างเสียง', 'คนขายแท่งไฟ', 'ช่างภาพสื่อ']],
+    ['💒', 'งานแต่งงาน', ['เจ้าบ่าว', 'เจ้าสาว', 'เพื่อนเจ้าสาว', 'พิธีกร', 'ช่างแต่งหน้า', 'แขกที่ไม่รู้จักใครเลย', 'ญาติผู้ใหญ่ถามว่าเมื่อไหร่จะแต่ง']],
+    ['🏋️', 'ฟิตเนส', ['เทรนเนอร์ส่วนตัว', 'สายยกเวทหนัก', 'มือใหม่วันแรก', 'คนส่องกระจกถ่ายรูป', 'ครูสอนโยคะ', 'คนวิ่งลู่ไฟฟ้า', 'พนักงานต้อนรับ']],
+    ['☕', 'คาเฟ่', ['บาริสต้า', 'ฟรีแลนซ์นั่งทำงาน', 'สายถ่ายรูปเมนู', 'คู่เดตครั้งแรก', 'เจ้าของร้าน', 'นักศึกษาติวหนังสือ', 'คนสั่งเมนูยาวมาก']],
+    ['🍿', 'โรงหนัง', ['พนักงานฉีกตั๋ว', 'คนขายป๊อปคอร์น', 'คนดูหนังสยองขวัญคนเดียว', 'คู่รักแถวหลัง', 'เด็กดูการ์ตูน', 'คนเล่นมือถือระหว่างหนัง', 'ผู้จัดการโรง']],
+    ['🚇', 'สถานีรถไฟฟ้า', ['พนักงานขายบัตร', 'รปภ.ตรวจกระเป๋า', 'มนุษย์เงินเดือนรีบไปทำงาน', 'นักท่องเที่ยวหลงทาง', 'นักเรียนกลับบ้าน', 'คนขายของหน้าสถานี', 'คนยืนพิงเสา']],
+    ['📝', 'ห้องสอบ', ['อาจารย์คุมสอบ', 'นักเรียนเก่ง', 'นักเรียนลืมพกยางลบ', 'คนเดาข้อสอบทั้งฉบับ', 'นักเรียนมาสาย', 'เจ้าหน้าที่แจกข้อสอบ', 'คนส่งก่อนเวลา']],
+    ['⛺', 'ลานกางเต็นท์', ['เจ้าหน้าที่อุทยาน', 'สายแคมป์ปิ้งมืออาชีพ', 'คนกางเต็นท์ไม่เป็น', 'คนก่อไฟทำอาหาร', 'ช่างภาพดาว', 'คนกลัวแมลง', 'เด็กในครอบครัว']],
+    ['💆', 'ร้านนวดแผนไทย', ['หมอนวด', 'ลูกค้าปวดหลัง', 'นักท่องเที่ยว', 'เจ้าของร้าน', 'ลูกค้าขาประจำ', 'คนต้อนรับหน้าร้าน', 'คนหลับระหว่างนวด']],
+    ['🌙', 'ตลาดนัดกลางคืน', ['แม่ค้าเสื้อผ้ามือสอง', 'คนขายลูกชิ้นทอด', 'นักดนตรีเปิดหมวก', 'คู่รักเดินเล่น', 'คนต่อราคาเก่ง', 'วินมอเตอร์ไซค์', 'คนเก็บค่าแผง']],
+    ['🧺', 'ร้านซักผ้าหยอดเหรียญ', ['เจ้าของร้าน', 'นักศึกษาหอพัก', 'คนลืมผ้าในเครื่อง', 'คนนั่งรอเล่นมือถือ', 'ช่างซ่อมเครื่องซักผ้า', 'คนแลกเหรียญ', 'แม่บ้านซักผ้านวม']],
+    ['🎢', 'สวนสนุก', ['คนคุมเครื่องเล่น', 'มาสคอตใส่ชุดตัวการ์ตูน', 'เด็กสูงไม่ถึงเกณฑ์', 'วัยรุ่นสายหวาดเสียว', 'คนขายป๊อปคอร์น', 'พ่อแม่ถือของ', 'คนกลัวความสูง']],
+    ['🦷', 'คลินิกทำฟัน', ['ทันตแพทย์', 'ผู้ช่วยทันตแพทย์', 'คนไข้กลัวเข็ม', 'เด็กมาจัดฟัน', 'พนักงานต้อนรับ', 'คนไข้มาขูดหินปูน', 'คนรอคิวอ่านนิตยสาร']],
+    ['🎳', 'โบว์ลิ่ง', ['พนักงานให้เช่ารองเท้า', 'มือโปรโยนสไตรก์', 'มือใหม่โยนลงราง', 'ทีมเลี้ยงบริษัท', 'คนจดคะแนน', 'พนักงานซ่อมเครื่องตั้งพิน', 'คนขายเครื่องดื่ม']],
+    ['🏛️', 'พิพิธภัณฑ์', ['ภัณฑารักษ์', 'ไกด์นำชม', 'รปภ.เฝ้าห้องจัดแสดง', 'นักเรียนทัศนศึกษา', 'นักประวัติศาสตร์', 'คนถ่ายรูปห้ามใช้แฟลช', 'ศิลปินมาวาดภาพ']],
+    ['🐄', 'ฟาร์มโคนม', ['เจ้าของฟาร์ม', 'คนรีดนมวัว', 'สัตวแพทย์', 'เด็กป้อนนมลูกวัว', 'นักท่องเที่ยวถ่ายรูป', 'คนขายนมสด', 'คนขับรถส่งนม']],
+    ['🕹️', 'ร้านเกม', ['เจ้าของร้าน', 'เด็กโดดเรียน', 'เกมเมอร์มือโปร', 'สตรีมเมอร์', 'คนเติมเงินเกม', 'ผู้ปกครองตามลูกกลับบ้าน', 'คนเล่นเกมทั้งคืน']],
+    ['🌾', 'ทุ่งนา', ['ชาวนา', 'ควาย', 'คนขับรถเกี่ยวข้าว', 'หุ่นไล่กา', 'ช่างภาพถ่ายทุ่งข้าว', 'เด็กจับปลาในนา', 'ผู้ใหญ่บ้าน']],
+    ['🍜', 'ฟู้ดคอร์ทในห้าง', ['แคชเชียร์แลกคูปอง', 'แม่ครัวข้าวมันไก่', 'คนเก็บถาดอาหาร', 'พนักงานออฟฟิศพักเที่ยง', 'ครอบครัวหาโต๊ะ', 'วัยรุ่นหลังเลิกเรียน', 'คนจองโต๊ะด้วยทิชชู']],
+    ['🚌', 'รถทัวร์ต่างจังหวัด', ['คนขับรถ', 'พนักงานต้อนรับบนรถ', 'ผู้โดยสารเมารถ', 'คนกลับบ้านช่วงสงกรานต์', 'นักศึกษากลับต่างจังหวัด', 'คนหลับยาวทั้งทาง', 'คนขายของที่จุดพักรถ']],
+    ['🏸', 'สนามแบดมินตัน', ['นักแบดมือโปร', 'มือใหม่ตีวืด', 'คนจองคอร์ต', 'โค้ชแบด', 'คนเก็บลูกขนไก่', 'ก๊วนแบดหลังเลิกงาน', 'คนขายเครื่องดื่มเกลือแร่']],
+    ['🐠', 'อควาเรียม', ['นักดำน้ำให้อาหารปลา', 'ไกด์อธิบายสัตว์น้ำ', 'เด็กแนบหน้ากับกระจก', 'นักชีววิทยาทางทะเล', 'คนขายของที่ระลึก', 'คู่รักถ่ายรูปกับอุโมงค์ปลา', 'คนเลี้ยงนากทะเล']],
   ],
   // the first five are the example questions from the house rules
   questions: [
@@ -2739,6 +2740,10 @@ window.SPY_DATA = {
   const P = id => S.players.find(p => p.id === id);
   const nm = id => (P(id) || { name: '?' }).name;
   const inRound = id => !!(S.round && S.round.players.includes(id));
+  // players still in the game (spies who were caught are out)
+  const active = id => inRound(id) && !S.round.out.includes(id);
+  const isSpy = id => !!(S.round && S.round.spies.includes(id));
+  const maxSpies = n => Math.max(1, Math.min(5, Math.floor((n - 1) / 2)));
   const cleanName = n => String(n || '').replace(/\s+/g, ' ').trim().slice(0, 16);
 
   function uniqName(name, id) {
@@ -2765,7 +2770,7 @@ window.SPY_DATA = {
 
   function view(id) {
     const v = {
-      code: S.code, phase: S.phase, me: id, hostId: S.hostId, minutes: S.minutes,
+      code: S.code, phase: S.phase, me: id, hostId: S.hostId, minutes: S.minutes, spies: S.spies || 1,
       players: S.players.map(p => ({ id: p.id, name: p.name, connected: p.connected, score: p.score })),
       round: null,
     };
@@ -2776,9 +2781,14 @@ window.SPY_DATA = {
       const vt = r.vote;
       v.round = {
         n: r.n, players: r.players, playing,
-        spy: playing && id === r.spy,
-        loc: (ended || (playing && id !== r.spy)) ? r.loc : null,
-        spyId: ended ? r.spy : null,
+        spy: playing && r.spies.includes(id),
+        loc: (ended || (playing && !r.spies.includes(id))) ? r.loc : null,
+        role: playing && !r.spies.includes(id) ? r.roles[id] : null,
+        spyCount: r.spies.length,
+        out: r.out, // caught spies are revealed to everyone
+        spyIds: ended ? r.spies : null,
+        roles: ended ? r.roles : null,
+        guessed: r.guessed,
         asker: r.asker, target: r.target,
         timeLeft: timeLeft(), paused: r.paused,
         log: r.log.slice(-40),
@@ -2810,30 +2820,49 @@ window.SPY_DATA = {
     let choices = LOCS.map((_, i) => i).filter(i => !S.recent.includes(i));
     const loc = pick(choices);
     S.recent = [loc, ...S.recent].slice(0, 10);
-    const spy = pick(players);
+    const order = shuffle(players.slice());
+    const nSpies = Math.min(S.spies || 1, maxSpies(players.length));
+    const spies = order.slice(0, nSpies);
+    const roleList = shuffle(LOCS[loc][2].slice());
+    const roles = {};
+    order.slice(nSpies).forEach((id, i) => roles[id] = roleList[i % roleList.length]);
     const first = pick(players);
     S.round = {
-      n: ++S.n, players, loc, spy, asker: first, target: null,
+      n: ++S.n, players, loc, spies, roles, out: [], guessed: [], asker: first, target: null,
       endAt: Date.now() + S.minutes * 60000, left: 0, paused: false,
       log: [], vote: null, result: null,
     };
     S.phase = 'playing';
+    log(`🕵️ รอบนี้มีสายลับ ${nSpies} คน`);
     log(`🎲 สุ่มได้ ${nm(first)} เป็นคนเริ่มถาม`);
+  }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  // a spy was caught (by vote) or guessed wrong: they are out; game goes on while spies remain
+  function knockOut(id, how) {
+    const r = S.round;
+    r.out.push(id);
+    const left = r.spies.filter(x => !r.out.includes(x));
+    if (!left.length) return finish('agents', how);
+    log(`🕵️ เหลือสายลับอีก ${left.length} คน เล่นต่อ!`);
+    if (r.asker === id || r.target === id || !active(r.asker)) { r.asker = pick(r.players.filter(active)); r.target = null; }
+    if (r.vote && r.vote.final) { r.vote = { caller: null, final: true, candidates: null, votes: {}, tie: false }; S.phase = 'voting'; log('⏰ หมดเวลาแล้ว โหวตรอบสุดท้ายอีกครั้ง'); }
+    else { r.vote = null; S.phase = 'playing'; resume(); }
   }
 
   function finish(winner, reason, extra) {
     const r = S.round;
     pause();
     r.result = Object.assign({ winner, reason }, extra || {});
-    if (winner === 'spy') { const p = P(r.spy); if (p) p.score += 2; }
-    else r.players.forEach(id => { if (id !== r.spy) { const p = P(id); if (p) p.score += 1; } });
+    if (winner === 'spy') r.spies.forEach(id => { const p = P(id); if (p) p.score += 2; });
+    else r.players.forEach(id => { if (!r.spies.includes(id)) { const p = P(id); if (p) p.score += 1; } });
     S.phase = 'result';
   }
 
   function checkVotes() {
     const r = S.round;
     if (S.phase !== 'voting') return;
-    const voters = r.players.filter(id => P(id) && P(id).connected);
+    const voters = r.players.filter(id => active(id) && P(id) && P(id).connected);
     if (voters.length && voters.every(id => r.vote.votes[id])) tally();
   }
 
@@ -2857,7 +2886,7 @@ window.SPY_DATA = {
     }
     const accused = tops[0];
     log(`🗳️ ส่วนใหญ่โหวต ${nm(accused)}`);
-    if (accused === r.spy) finish('agents', 'caught', { accused });
+    if (isSpy(accused)) { log(`🎯 จับได้! ${nm(accused)} คือสายลับ`); knockOut(accused, 'caught'); if (S.phase === 'result') r.result.accused = accused; }
     else finish('spy', 'wrong', { accused });
   }
 
@@ -2869,6 +2898,9 @@ window.SPY_DATA = {
       case 'minutes':
         if (isH && (S.phase === 'lobby' || S.phase === 'result')) S.minutes = Math.min(10, Math.max(3, +a.v || 6));
         break;
+      case 'spies':
+        if (isH && (S.phase === 'lobby' || S.phase === 'result')) S.spies = Math.min(5, Math.max(1, +a.v || 1));
+        break;
       case 'start':
         if (isH && (S.phase === 'lobby' || S.phase === 'result')) startRound(pid);
         break;
@@ -2876,7 +2908,7 @@ window.SPY_DATA = {
         if (isH && S.phase === 'result') S.phase = 'lobby';
         break;
       case 'ask':
-        if (S.phase === 'playing' && pid === r.asker && !r.target && inRound(a.target) && a.target !== pid) {
+        if (S.phase === 'playing' && pid === r.asker && !r.target && active(a.target) && a.target !== pid) {
           r.target = a.target;
           log(`❓ ${nm(pid)} ถาม ${nm(a.target)}`);
         }
@@ -2885,7 +2917,7 @@ window.SPY_DATA = {
         if (S.phase === 'playing' && r.target && (pid === r.target || isH)) { r.asker = r.target; r.target = null; }
         break;
       case 'callVote':
-        if (S.phase === 'playing' && inRound(pid)) {
+        if (S.phase === 'playing' && active(pid)) {
           pause();
           r.vote = { caller: pid, final: false, candidates: null, votes: {}, tie: false };
           S.phase = 'voting';
@@ -2899,8 +2931,8 @@ window.SPY_DATA = {
         }
         break;
       case 'vote': {
-        if (S.phase !== 'voting' || !inRound(pid) || a.target === pid) break;
-        const allowed = r.vote.candidates || r.players;
+        if (S.phase !== 'voting' || !active(pid) || a.target === pid) break;
+        const allowed = (r.vote.candidates || r.players).filter(active);
         if (!allowed.includes(a.target)) break;
         r.vote.votes[pid] = a.target;
         checkVotes();
@@ -2910,10 +2942,11 @@ window.SPY_DATA = {
         if (isH && S.phase === 'voting') tally(pid);
         break;
       case 'guess':
-        if ((S.phase === 'playing' || S.phase === 'voting') && pid === r.spy && LOCS[a.loc]) {
+        if ((S.phase === 'playing' || S.phase === 'voting') && active(pid) && isSpy(pid) && LOCS[a.loc]) {
           log(`🎯 ${nm(pid)} เปิดตัวเป็นสายลับ และทายว่า ${locName(a.loc)}`);
-          if (+a.loc === r.loc) finish('spy', 'guessRight', { guess: +a.loc });
-          else finish('agents', 'guessWrong', { guess: +a.loc });
+          r.guessed.push({ id: pid, loc: +a.loc });
+          if (+a.loc === r.loc) finish('spy', 'guessRight', { guess: +a.loc, guesser: pid });
+          else { log(`❌ ทายผิด! ${nm(pid)} ตกรอบ`); knockOut(pid, 'guessWrong'); if (S.phase === 'result') Object.assign(r.result, { guess: +a.loc, guesser: pid }); }
         }
         break;
       case 'kick':
@@ -3071,6 +3104,16 @@ window.SPY_DATA = {
   const fmt = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const leftNow = () => !V || !V.round ? 0 : V.round.paused ? V.round.timeLeft : Math.max(0, V.round.timeLeft - (Date.now() - V._at));
 
+  const amOut = () => !!(V.round && V.round.out.includes(V.me));
+  const isActive = id => V.round.players.includes(id) && !V.round.out.includes(id);
+  const maxSpiesFor = n => Math.max(1, Math.min(5, Math.floor((n - 1) / 2)));
+  function spySeg(host) {
+    const online = V.players.filter(p => p.connected).length;
+    const cap = maxSpiesFor(Math.max(online, MIN_PLAYERS));
+    return `<div><b>🕵️ จำนวนสายลับ</b> <span class="muted small">(ผู้เล่น ${online} คน เลือกได้สูงสุด ${cap} คน)</span></div>
+      <div class="seg">${[1, 2, 3, 4, 5].map(n => `<button class="${Math.min(V.spies, cap) === n ? 'on' : ''}" data-act="spies" data-v="${n}" ${host && n <= cap ? '' : 'disabled'}>${n}</button>`).join('')}</div>`;
+  }
+
   function topbar(right) {
     return `<div class="topbar"><a href="index.html${keepParams()}">← หน้าแรก</a>${right || ''}<a href="#" data-act="rules">📖 กติกา</a></div>`;
   }
@@ -3150,6 +3193,7 @@ window.SPY_DATA = {
       <div class="panel stack">
         <div><b>⏱️ เวลาต่อรอบ</b> <span class="muted small">(แนะนำ 5–7 นาที)</span></div>
         <div class="seg">${[5, 6, 7].map(m => `<button class="${V.minutes === m ? 'on' : ''}" data-act="minutes" data-v="${m}" ${host ? '' : 'disabled'}>${m} นาที</button>`).join('')}</div>
+        ${spySeg(host)}
         ${host ? `
           <button class="good" data-act="start" ${online < MIN_PLAYERS ? 'disabled' : ''}>🚀 เริ่มเกม</button>
           ${online < MIN_PLAYERS ? `<div class="center muted small">ต้องมีอย่างน้อย ${MIN_PLAYERS} คน (ตอนนี้ ${online} คน)</div>` : ''}
@@ -3173,14 +3217,16 @@ window.SPY_DATA = {
     const r = V.round;
     if (!ui.reveal) return `<div class="secret hidden" data-act="reveal"><div><div class="big">🃏</div><div class="title">แตะเพื่อดูการ์ด</div><div class="muted small">อย่าให้คนข้าง ๆ เห็นนะ!</div></div></div>`;
     if (r.spy) return `<div class="secret spy" data-act="reveal"><div><div class="big">🕵️</div><div class="title">คุณคือสายลับ!</div>
+      ${r.spyCount > 1 ? `<div class="small"><b>รอบนี้มีสายลับ ${r.spyCount} คน</b> แต่คุณไม่รู้ว่าใครเป็นพวกเดียวกัน</div>` : ''}
       <div class="small">คุณไม่รู้ว่าที่นี่คือที่ไหน ตอบให้เนียน ฟังให้ดี แล้วทายสถานที่ให้ถูก</div><div class="muted small">(แตะเพื่อซ่อน)</div></div></div>`;
     return `<div class="secret agent" data-act="reveal"><div><div class="muted small">สถานที่ของเรา</div><div class="big">${LOCS[r.loc][0]}</div><div class="title">${esc(LOCS[r.loc][1])}</div>
+      ${r.role ? `<div class="rolebox">ตัวละครของคุณ: <b>${esc(r.role)}</b></div>` : ''}
       <div class="small">คุณไม่ใช่สายลับ หาให้เจอว่าใครไม่รู้สถานที่นี้</div><div class="muted small">(แตะเพื่อซ่อน)</div></div></div>`;
   }
 
   function turnPanel() {
     const r = V.round;
-    const others = r.players.filter(id => id !== V.me);
+    const others = r.players.filter(id => id !== V.me && isActive(id));
     if (r.asker === V.me && !r.target) {
       if (!ui.idea) ui.idea = pick(QUESTIONS);
       return `<div class="panel"><div class="turn">🎤 <b>ตาคุณถาม!</b> เลือกคนที่จะถาม</div>
@@ -3203,18 +3249,18 @@ window.SPY_DATA = {
 
   function votePanel() {
     const r = V.round, vt = r.vote;
-    const allowed = (vt.candidates || r.players).filter(id => id !== V.me);
-    const voters = r.players.filter(id => (V.players.find(p => p.id === id) || {}).connected);
+    const allowed = (vt.candidates || r.players).filter(id => id !== V.me && isActive(id));
+    const voters = r.players.filter(id => isActive(id) && (V.players.find(p => p.id === id) || {}).connected);
     const canCancel = !vt.final && !vt.tie && (V.me === vt.caller || V.me === V.hostId);
     return `<div class="panel stack">
       <h2 class="center">${vt.final ? '⏰ หมดเวลา! โหวตรอบสุดท้าย' : `🗳️ ${esc(name(vt.caller))} เรียกโหวต`}</h2>
       ${vt.tie ? '<div class="banner">⚖️ คะแนนเสมอ! โหวตใหม่เฉพาะคนที่เสมอ (ถ้าเสมออีก สายลับชนะ)</div>' : ''}
       ${!vt.final ? '<div class="center muted small">เวลาหยุดชั่วคราวระหว่างโหวต</div>' : ''}
-      ${r.playing ? `<div class="center">ใครคือสายลับ? ${vt.myVote ? '(เปลี่ยนใจได้จนกว่าจะนับคะแนน)' : ''}</div>
+      ${r.playing && !amOut() ? `<div class="center">ใครคือสายลับ? ${vt.myVote ? '(เปลี่ยนใจได้จนกว่าจะนับคะแนน)' : ''}</div>
         <div class="choices">${allowed.map(id => `<button class="${vt.myVote === id ? 'on' : ''}" data-act="vote" data-id="${id}">${esc(name(id))}</button>`).join('')}</div>`
-        : '<div class="center muted">รอบนี้คุณเป็นผู้ชม</div>'}
+        : `<div class="center muted">${amOut() ? 'คุณถูกจับแล้ว รอดูผลนะ' : 'รอบนี้คุณเป็นผู้ชม'}</div>`}
       <div class="center muted small">โหวตแล้ว ${vt.voted.length}/${voters.length} คน · ${voters.map(id => (vt.voted.includes(id) ? '✅' : '⌛') + esc(name(id))).join(' ')}</div>
-      <div class="center small" style="color:var(--accent2)">ถ้าโหวตผิดคน สายลับชนะทันที!</div>
+      <div class="center small" style="color:var(--accent2)">ถ้าโหวตผิดคน สายลับชนะทันที!${r.spyCount > 1 ? ' (โหวตถูก จับได้ทีละ 1 คน)' : ''}</div>
       ${V.me === V.hostId ? '<button class="secondary" data-act="tally">นับคะแนนเลย</button>' : ''}
       ${canCancel ? '<button class="ghost" data-act="cancelVote">ยกเลิกโหวต เล่นต่อ</button>' : ''}
     </div>`;
@@ -3231,32 +3277,34 @@ window.SPY_DATA = {
     const low = !r.paused && leftNow() < 60000;
     setApp(topbar(`<span class="muted small">รอบ ${r.n} · ห้อง ${esc(V.code)}</span>`) + connBanner() + `
       <div class="timer ${r.paused ? 'paused' : low ? 'low' : ''}" id="timer">${fmt(leftNow())}</div>
+      <div class="center muted small">🕵️ สายลับรอบนี้ ${r.spyCount} คน${r.out.length ? ` · จับได้แล้ว ${r.out.length} คน: ${r.out.map(id => esc(name(id))).join(', ')}` : ''}</div>
+      ${amOut() ? '<div class="panel center">❌ คุณถูกจับได้แล้ว! ตกรอบนี้ ห้ามบอกใบ้นะ รอดูว่าเพื่อนสายลับจะรอดไหม</div>' : ''}
       ${r.playing ? secretCard() : '<div class="panel center">👀 รอบนี้คุณเป็นผู้ชม รอรอบถัดไปนะ</div>'}
       ${V.phase === 'voting' ? votePanel() : turnPanel()}
-      ${r.playing ? `<div class="stack">
+      ${r.playing && !amOut() ? `<div class="stack">
         ${V.phase === 'playing' ? '<button class="secondary" data-act="callVote">🗳️ เรียกโหวตจับสายลับ</button>' : ''}
         ${r.spy ? '<button class="danger" data-act="openGuess">🎯 หยุดเกม! สายลับขอทายสถานที่</button>' : ''}
       </div>` : ''}
       ${locGrid()}
-      <div class="panel"><h3>ผู้เล่นรอบนี้ <span class="muted small">(คะแนนรวม)</span></h3>${playerList()}</div>
+      <div class="panel"><h3>ผู้เล่นรอบนี้ <span class="muted small">(คะแนนรวม)</span></h3>${playerList({ mark: Object.fromEntries(r.out.map(id => [id, '🕵️❌'])) })}</div>
       <div class="panel"><h3>บันทึก</h3><div class="log">${r.log.slice().reverse().map(l => `<div>${esc(l)}</div>`).join('')}</div></div>
       <button class="ghost" data-act="leave">ออกจากห้อง</button>`);
   }
 
   function renderResult() {
     const r = V.round, res = r.result;
-    const spyName = esc(name(r.spyId));
+    const spyName = r.spyIds.map(id => esc(name(id))).join(', ');
     const reasons = {
-      caught: `จับได้! <b>${esc(name(res.accused))}</b> คือสายลับจริง ๆ`,
+      caught: r.spyIds.length > 1 ? 'จับสายลับได้ครบทุกคน!' : `จับได้! <b>${esc(name(res.accused))}</b> คือสายลับจริง ๆ`,
       wrong: `โหวตผิดคน! <b>${esc(name(res.accused))}</b> ไม่ใช่สายลับ`,
       tie: 'โหวตเสมอสองรอบ จับสายลับไม่ได้',
-      guessRight: `สายลับทายสถานที่ถูกต้อง!`,
-      guessWrong: `สายลับทายผิด! ทายว่า ${res.guess != null ? esc(locName(res.guess)) : ''}`,
+      guessRight: `<b>${esc(name(res.guesser))}</b> ทายสถานที่ถูกต้อง!`,
+      guessWrong: `<b>${esc(name(res.guesser))}</b> ทายผิด! ทายว่า ${res.guess != null ? esc(locName(res.guess)) : ''}${r.spyIds.length > 1 ? ' (สายลับหมดแล้ว)' : ''}`,
     };
     const counts = r.vote && r.vote.counts;
     const mark = {};
-    mark[r.spyId] = '🕵️';
-    const iWon = r.playing && ((res.winner === 'spy') === (r.spyId === V.me));
+    r.players.forEach(id => mark[id] = r.spyIds.includes(id) ? '🕵️ <span class="muted small">สายลับ</span>' : `<span class="muted small">${esc(r.roles[id] || '')}</span>`);
+    const iWon = r.playing && ((res.winner === 'spy') === r.spyIds.includes(V.me));
     const host = V.me === V.hostId;
     setApp(topbar(`<span class="muted small">รอบ ${r.n} · ห้อง ${esc(V.code)}</span>`) + connBanner() + `
       <div class="result-hero ${res.winner}">
@@ -3266,14 +3314,15 @@ window.SPY_DATA = {
         ${r.playing ? `<div style="margin-top:8px">${iWon ? '🏆 คุณชนะรอบนี้!' : '😢 คุณแพ้รอบนี้'}</div>` : ''}
       </div>
       <div class="panel center">
-        <div>สายลับคือ <b style="color:var(--accent2)">${spyName}</b></div>
+        <div>${r.spyIds.length > 1 ? `สายลับ ${r.spyIds.length} คน` : 'สายลับ'}คือ <b style="color:var(--accent2)">${spyName}</b></div>
         <div>สถานที่คือ <b style="color:var(--good)">${esc(locName(r.loc))}</b></div>
         ${counts ? `<div class="muted small" style="margin-top:6px">ผลโหวต: ${Object.entries(counts).map(([id, n]) => `${esc(name(id))} ${n}`).join(' · ')}</div>` : ''}
       </div>
       <div class="panel"><h3>🏆 คะแนนรวม</h3>${playerList({ sort: true, mark })}
-        <div class="muted small" style="margin-top:6px">สายลับชนะ +2 ให้สายลับ · คนปกติชนะ +1 ทุกคนที่ไม่ใช่สายลับ</div></div>
+        <div class="muted small" style="margin-top:6px">สายลับชนะ +2 ให้สายลับทุกคน · คนปกติชนะ +1 ทุกคนที่ไม่ใช่สายลับ</div></div>
       ${host ? `<div class="panel stack">
           <div class="seg">${[5, 6, 7].map(m => `<button class="${V.minutes === m ? 'on' : ''}" data-act="minutes" data-v="${m}">${m} นาที</button>`).join('')}</div>
+          ${spySeg(true)}
           <button class="good" data-act="start">🔁 เล่นรอบใหม่</button>
           <button class="secondary" data-act="lobby">กลับห้องรอ (เชิญคนเพิ่ม)</button></div>`
         : '<div class="center muted">⏳ รอหัวห้องเริ่มรอบใหม่…</div>'}
@@ -3289,7 +3338,9 @@ window.SPY_DATA = {
           <li>เล่นได้ตั้งแต่ 4 คนขึ้นไป</li>
           <li>แจกการ์ดให้ทุกคนคนละ 1 ใบ (เปิดดูบนมือถือของตัวเอง)</li>
           <li>ทุกคนจะได้การ์ดสถานที่เดียวกัน ยกเว้น 1 คนที่ได้การ์ดสายลับ</li>
-          <li>คนที่เป็นสายลับจะไม่รู้ว่าสถานที่คืออะไร</li></ul>
+          <li>คนที่เป็นสายลับจะไม่รู้ว่าสถานที่คืออะไร</li>
+          <li>คนปกติจะได้ตัวละครประจำสถานที่ด้วย (เช่น งานวัด → คนขายลูกโป่ง) ใช้เป็นมุมในการตอบคำถามได้</li>
+          <li>หัวห้องเลือกจำนวนสายลับได้ 1–5 คน (ต้องน้อยกว่าครึ่งของผู้เล่นเสมอ) สายลับไม่รู้ว่าใครเป็นพวกเดียวกัน</li></ul>
         <h3>2. วิธีเล่น</h3><ul>
           <li>ระบบสุ่มคนเริ่มถามคำถามผู้เล่นคนอื่น</li>
           <li>คนที่ถูกถามต้องตอบคำถาม โดยห้ามบอกชื่อสถานที่ตรง ๆ</li>
@@ -3304,13 +3355,18 @@ window.SPY_DATA = {
           <li>ใครก็กด "เรียกโหวต" ได้ทุกเมื่อ และเมื่อหมดเวลาจะมีโหวตรอบสุดท้าย</li>
           <li>ถ้าผู้เล่นโหวตผิดคน สายลับชนะ (คะแนนเสมอโหวตใหม่ได้ 1 ครั้ง)</li>
           <li>แนะนำให้ตั้งเวลาเกมละ 5–7 นาที</li></ul>
+        <h3>🕵️🕵️ เมื่อมีสายลับหลายคน</h3><ul>
+          <li>โหวตถูกตัว สายลับคนนั้นตกรอบ แล้วเล่นต่อจนกว่าจะจับครบทุกคน (ถ้าหมดเวลาแล้วก็โหวตรอบสุดท้ายต่อ)</li>
+          <li>โหวตผิดคนเมื่อไหร่ ฝ่ายสายลับชนะทันที</li>
+          <li>สายลับคนไหนทายสถานที่ถูก ฝ่ายสายลับชนะ ทายผิดคนนั้นตกรอบ</li>
+          <li>ฝ่ายคนปกติชนะเมื่อจับสายลับได้ครบทุกคน</li></ul>
         <h3>5. ตัวอย่างคำถาม</h3><ul>${QUESTIONS.slice(0, 5).map(q => `<li>${esc(q)}</li>`).join('')}</ul>
         <p><b>ข้อควรระวัง:</b> ห้ามถามคำถามตรงเกินไป เพราะจะทำให้สายลับเดาสถานที่ได้ง่าย!</p>
         <button data-act="close">เข้าใจแล้ว</button></div></div>`;
-    } else if (ui.modal === 'guess' && V && V.round && V.round.spy) {
+    } else if (ui.modal === 'guess' && V && V.round && V.round.spy && !amOut()) {
       $modal.innerHTML = `<div class="modal-bg" data-act="close"><div class="modal" data-stop>
         <h2>🎯 ทายสถานที่</h2>
-        <p class="muted small">ทายได้ครั้งเดียว! ทายถูกสายลับชนะ ทายผิดสายลับแพ้ (ทุกคนจะรู้ทันทีว่าคุณคือสายลับ)</p>
+        <p class="muted small">ทายได้ครั้งเดียว! ทายถูกสายลับชนะ ทายผิด${V.round.spyCount > 1 ? 'คุณตกรอบ (ถ้าเป็นสายลับคนสุดท้าย สายลับแพ้)' : 'สายลับแพ้'} (ทุกคนจะรู้ทันทีว่าคุณคือสายลับ)</p>
         <div class="locs">${LOCS.map((l, i) => `<button class="loc ${ui.guess === i ? 'pick' : ''} ${ui.struck[i] ? 'struck' : ''}" data-act="pickGuess" data-i="${i}"><span class="e">${l[0]}</span>${esc(l[1])}</button>`).join('')}</div>
         <div class="stack" style="margin-top:14px">
           <button class="danger" data-act="confirmGuess" ${ui.guess == null ? 'disabled' : ''}>${ui.guess == null ? 'เลือกสถานที่ก่อน' : 'ยืนยัน: ' + esc(locName(ui.guess))}</button>
@@ -3350,6 +3406,7 @@ window.SPY_DATA = {
         break;
       }
       case 'minutes': act({ t: 'minutes', v: +d.v }); break;
+      case 'spies': act({ t: 'spies', v: +d.v }); break;
       case 'start': act({ t: 'start' }); break;
       case 'lobby': act({ t: 'lobby' }); break;
       case 'kick': if (confirm(`เชิญ ${name(d.id)} ออกจากห้อง?`)) act({ t: 'kick', target: d.id }); break;
