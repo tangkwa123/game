@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>โหมดทดสอบ · บ้านเกมปาร์ตี้</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&display=swap');
+
+:root {
+  --bg: #16122b;
+  --bg2: #221c40;
+  --card: #2c2552;
+  --line: #3d3470;
+  --text: #f4f1ff;
+  --muted: #a89fd0;
+  --accent: #ffcc3d;
+  --accent2: #ff5e7e;
+  --good: #3ddc97;
+  --bad: #ff5e5e;
+  --radius: 18px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+html { background: var(--bg); }
+body {
+  font-family: 'Kanit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 20% 0%, #3a2470 0%, var(--bg) 55%) fixed;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+}
+a { color: var(--accent); }
+.wrap { max-width: 560px; margin: 0 auto; padding: 18px 16px 90px; }
+h1, h2, h3 { margin: .2em 0 .4em; line-height: 1.25; }
+h1 { font-size: 1.9rem; font-weight: 800; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.center { text-align: center; }
+.row { display: flex; gap: 10px; align-items: center; }
+.row > * { flex: 1; }
+.stack > * + * { margin-top: 12px; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 14px 0;
+}
+
+button, .btn {
+  font: inherit;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 14px;
+  padding: 13px 18px;
+  background: var(--accent); color: #241a00; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  width: 100%;
+  transition: transform .08s, opacity .2s;
+}
+button:active { transform: scale(.97); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--line); }
+button.danger { background: var(--accent2); color: #fff; }
+button.good { background: var(--good); color: #002414; }
+button.ghost { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+button.small { padding: 7px 12px; font-size: .85rem; width: auto; border-radius: 10px; }
+
+input[type=text] {
+  font: inherit; width: 100%;
+  padding: 13px 14px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--bg2); color: var(--text);
+  outline: none;
+}
+input[type=text]:focus { border-color: var(--accent); }
+input.code { text-transform: uppercase; letter-spacing: .4em; text-align: center; font-size: 1.5rem; font-weight: 600; }
+
+/* hub */
+.hub-head { text-align: center; padding: 26px 0 8px; }
+.hub-head .logo { font-size: 3.2rem; }
+.game-card {
+  display: flex; gap: 14px; align-items: center;
+  background: linear-gradient(135deg, #3b2f78, #2c2552);
+  border: 1px solid var(--line); border-radius: 22px; padding: 16px;
+  color: var(--text); text-decoration: none; margin: 14px 0;
+}
+.game-card .icon { font-size: 2.8rem; width: 72px; height: 72px; display: grid; place-items: center; background: #1b1536; border-radius: 18px; flex: none; }
+.game-card .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.tag { font-size: .75rem; background: #1b1536; color: var(--muted); padding: 2px 9px; border-radius: 99px; }
+.game-card.soon { opacity: .45; pointer-events: none; }
+
+/* game */
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.topbar a { text-decoration: none; color: var(--muted); font-size: .9rem; }
+.roomcode { font-size: 2.6rem; font-weight: 800; letter-spacing: .25em; color: var(--accent); text-align: center; }
+.qr { display: flex; justify-content: center; margin: 8px 0; }
+.qr img, .qr svg { background: #fff; padding: 8px; border-radius: 12px; width: 170px; height: 170px; }
+
+.players { list-style: none; padding: 0; margin: 0; }
+.players li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 4px; border-bottom: 1px solid var(--line);
+}
+.players li:last-child { border-bottom: 0; }
+.players .name { flex: 1; }
+.players .off { opacity: .45; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); flex: none; }
+.dot.off { background: var(--bad); }
+.badge { font-size: .72rem; background: var(--accent); color: #241a00; padding: 1px 8px; border-radius: 99px; font-weight: 600; }
+.badge.me { background: #6f5cff; color: #fff; }
+.score { color: var(--accent); font-weight: 600; min-width: 2.2em; text-align: right; }
+
+.seg { display: flex; gap: 8px; }
+.seg button { background: var(--bg2); color: var(--text); border: 1px solid var(--line); padding: 10px; }
+.seg button.on { background: var(--accent); color: #241a00; border-color: var(--accent); }
+
+.timer { font-size: 2.3rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.timer.low { color: var(--accent2); animation: pulse 1s infinite; }
+.timer.paused { color: var(--muted); }
+@keyframes pulse { 50% { opacity: .55; } }
+
+/* secret card */
+.secret {
+  position: relative; border-radius: 22px; min-height: 170px;
+  display: grid; place-items: center; text-align: center; padding: 18px;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  border: 2px solid var(--line);
+}
+.secret.hidden { background: repeating-linear-gradient(45deg, #2c2552, #2c2552 12px, #312a5c 12px, #312a5c 24px); }
+.secret.agent { background: linear-gradient(160deg, #1f6b56, #134034); border-color: var(--good); }
+.secret.spy { background: linear-gradient(160deg, #7a1f3a, #3d0f1d); border-color: var(--accent2); }
+.secret .big { font-size: 3.4rem; line-height: 1.1; }
+.secret .title { font-size: 1.6rem; font-weight: 800; }
+
+.turn { text-align: center; font-size: 1.15rem; }
+.turn b { color: var(--accent); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+.choices button { background: var(--bg2); color: var(--text); border: 1px solid var(--line); }
+.choices button.on { background: var(--accent); color: #241a00; }
+.idea { background: #1b1536; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: .95rem; }
+
+.locs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 7px; }
+.loc {
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px 6px; font-size: .88rem; text-align: center; cursor: pointer; color: var(--text);
+  font-weight: 400; width: auto;
+}
+.loc .e { display: block; font-size: 1.5rem; }
+.loc.struck { opacity: .3; text-decoration: line-through; }
+.loc.pick { background: var(--accent); color: #241a00; border-color: var(--accent); }
+.loc.answer { background: var(--good); color: #002414; }
+
+.result-hero { text-align: center; padding: 20px 10px; border-radius: 22px; }
+.result-hero.spy { background: linear-gradient(160deg, #7a1f3a, #3d0f1d); }
+.result-hero.agents { background: linear-gradient(160deg, #1f6b56, #134034); }
+.result-hero .big { font-size: 3.6rem; }
+
+.log { font-size: .88rem; color: var(--muted); max-height: 140px; overflow: auto; }
+.log div { padding: 2px 0; }
+
+.modal-bg { position: fixed; inset: 0; background: rgba(5, 3, 15, .78); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.modal { background: var(--bg2); width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; border-radius: 24px 24px 0 0; padding: 20px 16px 28px; border: 1px solid var(--line); }
+.rules h3 { color: var(--accent); margin-top: 1em; }
+.rules ul { padding-left: 1.2em; margin: .3em 0; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #000c; color: #fff; padding: 10px 18px; border-radius: 99px; z-index: 99; font-size: .95rem; max-width: 90vw; text-align: center; }
+.banner { background: #4a1630; border: 1px solid var(--accent2); border-radius: 12px; padding: 8px 12px; font-size: .9rem; margin: 8px 0; text-align: center; }
+.footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 30px; }
+.rolebox { margin: 8px auto 4px; background: rgba(0, 0, 0, .25); border-radius: 10px; padding: 5px 12px; display: inline-block; }
+
+/* hotel board */
+.hotel { display: flex; flex-direction: column; gap: 6px; background: #120e24; border-radius: 16px; padding: 10px; border: 1px solid var(--line); }
+.floor { display: flex; gap: 6px; align-items: stretch; }
+.floor .fl { width: 34px; flex: none; display: grid; place-items: center; color: var(--muted); font-size: .8rem; }
+.floor.closed { opacity: .35; }
+.floor.closed .shut { flex: 1; text-align: center; font-size: .85rem; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; }
+.room { flex: 1; border-radius: 10px; background: #2c2552; border: 1px solid var(--line); text-align: center; padding: 6px 2px; font-size: .8rem; line-height: 1.2; min-height: 48px; color: var(--text); font-weight: 400; width: auto; display: block; }
+.room .no { font-weight: 600; font-size: .95rem; }
+.room .st { font-size: 1.1rem; display: block; }
+.room.body, .room.empty, .room.lynch, .room.murder { background: #1b1536; color: var(--muted); }
+.room.mine { border: 2px solid var(--accent); }
+.room.mate { border: 2px solid var(--accent2); }
+.room.sel { background: var(--accent); color: #241a00; }
+.room.lock { box-shadow: inset 0 0 0 2px #6fb6ff; }
+.cols { display: flex; gap: 6px; margin-left: 40px; }
+.cols div { flex: 1; text-align: center; color: var(--muted); font-size: .75rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .78rem; color: var(--muted); margin-top: 8px; }
+.notes { font-size: .92rem; }
+.notes div { padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.notes div:last-child { border-bottom: 0; }
+.news { background: #3a2a10; border: 1px solid var(--accent); border-radius: 14px; padding: 10px 14px; text-align: center; margin: 10px 0; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+table.tbl th, table.tbl td { border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: center; }
+table.tbl tr.now td { color: var(--accent); font-weight: 600; }
+.secret.killer { background: linear-gradient(160deg, #7a1f3a, #3d0f1d); border-color: var(--accent2); }
+.secret.drunk { background: linear-gradient(160deg, #6b4a12, #3a2708); border-color: var(--accent); }
+
+</style>
+  <style>
+    .wrap { max-width: none; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 10px 0 16px; }
+    .bar select, .bar button { width: auto; font: inherit; padding: 9px 14px; border-radius: 12px; }
+    .bar select { background: var(--bg2); color: var(--text); border: 1px solid var(--line); }
+    .grid { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .phone { width: 300px; }
+    .phone .label { text-align: center; font-weight: 600; margin-bottom: 4px; }
+    .phone .screen { width: 300px; height: 620px; overflow: hidden; border-radius: 22px; border: 3px solid #3d3470; background: var(--bg); }
+    .phone iframe { width: 375px; height: 775px; border: 0; transform: scale(.8); transform-origin: 0 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 class="center">🧪 โหมดทดสอบ</h1>
+    <p class="center muted">จำลองมือถือหลายเครื่องในหน้าเดียว แต่ละจอคือผู้เล่น 1 คน กดเล่นแทนทุกคนได้เลย (เครื่องแรกคือหัวห้อง)</p>
+    <div class="bar">
+      <select id="game">
+        <option value="spy">🕵️ ใครคือสายลับ?</option>
+        <option value="hotel">🏨 โรงแรมรัตติกาล</option>
+      </select>
+      <select id="count"></select>
+      <button id="go">▶️ เริ่มห้องทดสอบใหม่</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <script>
+    const NAMES = ['หัวห้อง', 'มิว', 'ต้น', 'แบงค์', 'ฝน', 'เจ', 'บีม', 'ปอนด์', 'น้ำ', 'ฟ้า', 'ภูมิ', 'แพร', 'โอ๊ต', 'ไหม', 'กัน'];
+    const MIN = { spy: 4, hotel: 5 }, MAX = { spy: 15, hotel: 15 };
+    const $g = document.getElementById('game'), $c = document.getElementById('count');
+    function fillCount() {
+      const min = MIN[$g.value];
+      $c.innerHTML = Array.from({ length: MAX[$g.value] - min + 1 }, (_, i) => min + i).map(n => `<option value="${n}">${n} คน</option>`).join('');
+    }
+    $g.onchange = fillCount; fillCount();
+    const extra = new URLSearchParams(location.search).get('mqtt');
+    function go() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = ''; for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      const n = +$c.value, game = $g.value;
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      for (let i = 0; i < n; i++) {
+        const p = new URLSearchParams({ as: i, autoname: NAMES[i] });
+        if (i === 0) p.set('hostcode', code); else p.set('room', code);
+        if (extra) p.set('mqtt', extra);
+        grid.insertAdjacentHTML('beforeend', `<div class="phone"><div class="label">📱 ${NAMES[i]}</div><div class="screen"><iframe src="${game}.html?${p}"></iframe></div></div>`);
+      }
+    }
+    document.getElementById('go').onclick = go;
+  </script>
+</body>
+</html>

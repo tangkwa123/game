@@ -2708,10 +2708,13 @@ var qrcode = function() {
 // โรงแรมรัตติกาล — hidden-role deduction game where the app is the game master.
 // The host's phone keeps the full state; each phone only receives what its player may know.
 (() => {
-  const MIN_PLAYERS = 5, MAX_PLAYERS = 12, COLS = 4, BUILDING = 5, DAYS = 4;
+  const MIN_PLAYERS = 5, MAX_PLAYERS = 15, COLS = 3, BUILDING = 12, DAYS = 4;
   const $app = document.getElementById('app');
   const $modal = document.getElementById('modal');
   const qs = new URLSearchParams(location.search);
+  // test mode (test.html): several players in one browser, each frame with its own storage
+  const TEST = qs.has('as');
+  const NS = TEST ? 'test' + qs.get('as') + '.' : '';
 
   const ROLES = {
     killer:     { n: 'ฆาตกร', i: '🔪', team: 'killer', d: 'กลางคืนเลือกห้องที่จะลงมือ 1 ห้อง ทำให้ทุกคนสับสนจนรอดครบ 4 วัน หรือฆ่าจนคนที่เหลือเท่ากับฝ่ายคุณ' },
@@ -2725,21 +2728,20 @@ var qrcode = function() {
     tourist:    { n: 'นักท่องเที่ยว', i: '🧳', team: 'town', d: 'ไม่มีความสามารถพิเศษ ใช้ไหวพริบช่วยฝ่ายผู้บริสุทธิ์หาห้องฆาตกร' },
   };
   // night order (who acts first gets resolved first)
+  const LATE = ['maid', 'cleaner', 'witness'];
   const ORDER = ['drunk', 'locksmith', 'maid', 'cleaner', 'detective', 'accomplice', 'killer', 'witness'];
 
   // players -> setup (our own table)
   const BASE = ['killer', 'detective', 'maid', 'locksmith', 'witness'];
-  const EXTRA = ['drunk', 'accomplice', 'cleaner', 'tourist', 'tourist', 'tourist', 'tourist'];
-  const TABLE = {
-    5: { floors: 3, bodies: 3, min: 3 },
-    6: { floors: 3, bodies: 2, min: 3 },
-    7: { floors: 4, bodies: 4, min: 4 },
-    8: { floors: 4, bodies: 3, min: 4 },
-    9: { floors: 4, bodies: 3, min: 5 },
-    10: { floors: 5, bodies: 4, min: 5 },
-    11: { floors: 5, bodies: 4, min: 5 },
-    12: { floors: 5, bodies: 3, min: 5 },
-  };
+  const EXTRA = ['drunk', 'accomplice', 'cleaner', 'tourist', 'tourist', 'accomplice', 'tourist', 'tourist', 'tourist', 'tourist'];
+  // players -> floors open (3 rooms per floor), bodies found before the game, talk minutes per day
+  const FLOORS = { 5: 7, 6: 7, 7: 8, 8: 8, 9: 9, 10: 9, 11: 10, 12: 10, 13: 11, 14: 11, 15: 12 };
+  const TABLE = {};
+  for (const n in FLOORS) TABLE[n] = { floors: FLOORS[n], bodies: Math.round(FLOORS[n] * COLS * 0.25), min: n <= 6 ? 3 : n <= 9 ? 4 : n <= 12 ? 5 : 6 };
+  const bodiesFor = f => Math.round(f * COLS * 0.25);
+  // fewest floors that still leave room for every player, the starting bodies and 2 spare rooms
+  const minFloors = n => { let f = 1; while (f * COLS - bodiesFor(f) - n < 2) f++; return f; };
+  const floorsFor = (n, setting) => { const t = TABLE[Math.min(Math.max(n, MIN_PLAYERS), MAX_PLAYERS)]; return Math.min(BUILDING, Math.max(minFloors(n), setting || t.floors)); };
   const rolesFor = n => BASE.concat(EXTRA.slice(0, n - 5));
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2749,8 +2751,8 @@ var qrcode = function() {
   const floorOf = r => Math.floor(r / 100);
   const colOf = r => r % 100;
 
-  const me = JSON.parse(localStorage.getItem('hotel.me') || localStorage.getItem('spy.me') || 'null') || { id: rid(), name: '' };
-  const saveMe = () => localStorage.setItem('hotel.me', JSON.stringify(me));
+  const me = JSON.parse(localStorage.getItem(NS + 'hotel.me') || localStorage.getItem(NS + 'spy.me') || 'null') || { id: rid(), name: '' };
+  const saveMe = () => localStorage.setItem(NS + 'hotel.me', JSON.stringify(me));
   saveMe();
 
   let V = null, net = null, isHost = false, code = null, status = 'idle', resumeTries = 0;
@@ -2766,6 +2768,8 @@ var qrcode = function() {
   const aliveIds = () => S.g.players.filter(alive);
   const teamOf = id => ROLES[S.g.roles[id]].team;
   const whoIs = role => S.g.players.find(id => S.g.roles[id] === role);
+  const whoAll = role => S.g.players.filter(id => S.g.roles[id] === role && alive(id));
+  const online = id => P(id) && P(id).connected;
 
   function uniqName(name, id) { let n = name, i = 2; while (S.players.some(p => p.id !== id && p.name === n)) n = name + ' ' + (i++); return n; }
   function addPlayer(id, name) {
@@ -2784,7 +2788,7 @@ var qrcode = function() {
 
   function view(id) {
     const v = {
-      code: S.code, phase: S.phase, me: id, hostId: S.hostId,
+      code: S.code, phase: S.phase, me: id, hostId: S.hostId, floorsSetting: S.floors || null,
       players: S.players.map(p => ({ id: p.id, name: p.name, connected: p.connected, score: p.score })),
       g: null,
     };
@@ -2801,7 +2805,7 @@ var qrcode = function() {
         lastLock: role === 'locksmith' ? g.lastLock : null,
         timeLeft: timeLeft(), paused: g.paused,
         vote: S.phase === 'vote' ? { voted: Object.keys(g.votes), my: g.votes[id] || null, candidates: g.candidates } : null,
-        night: S.phase === 'night' ? { done: Object.keys(g.actions), mine: g.actions[id] || null } : null,
+        night: S.phase === 'night' ? { done: Object.keys(g.actions), mine: g.actions[id] || null, waitAccomplice: role === 'killer' && !g.pre && whoAll('accomplice').length > 0 } : null,
         notes: g.priv[id] || [], news: g.news, log: g.log.slice(-60),
         result: g.result,
         reveal: ended ? g.players.map(x => ({ id: x, role: g.roles[x], room: g.room[x] })) : null,
@@ -2813,7 +2817,7 @@ var qrcode = function() {
   function broadcast() {
     if (!S) return;
     for (const [connId, pid] of connToPlayer) net.send(connId, { t: 'state', v: view(pid) });
-    localStorage.setItem('hotel.host.' + S.code, JSON.stringify(S));
+    localStorage.setItem(NS + 'hotel.host.' + S.code, JSON.stringify(S));
     receive(view(me.id));
   }
   function tell(pid, text) {
@@ -2825,7 +2829,8 @@ var qrcode = function() {
     const players = S.players.filter(p => p.connected).map(p => p.id);
     if (players.length < MIN_PLAYERS) return tell(by, `ต้องมีผู้เล่นอย่างน้อย ${MIN_PLAYERS} คน`);
     if (players.length > MAX_PLAYERS) return tell(by, `เล่นได้สูงสุด ${MAX_PLAYERS} คน ให้บางคนเป็นผู้ชมก่อนนะ`);
-    const t = TABLE[players.length];
+    const t = Object.assign({}, TABLE[players.length]);
+    t.floors = floorsFor(players.length, S.floors); t.bodies = bodiesFor(t.floors);
     const roles = shuffle(rolesFor(players.length));
     const g = {
       n: ++S.n, players, floors: t.floors, minutes: t.min, roles: {}, room: {}, dead: [], board: {},
@@ -2880,11 +2885,20 @@ var qrcode = function() {
     const g = S.g;
     const counts = {};
     Object.values(g.votes).forEach(r => counts[r] = (counts[r] || 0) + 1);
+    if (!Object.keys(counts).length) return by && tell(by, 'ยังไม่มีใครโหวต');
     const rooms = Object.keys(counts).map(Number);
-    if (!rooms.length) return by && tell(by, 'ยังไม่มีใครโหวต');
     const max = Math.max(...rooms.map(r => counts[r]));
     const tops = rooms.filter(r => counts[r] === max);
-    log(`🗳️ ผลโหวต: ${rooms.map(r => `ห้อง ${r} (${counts[r]})`).join(', ')}`);
+    log(`🗳️ ผลโหวต: ${Object.keys(counts).map(r => `${r === 'skip' ? 'ไม่โหวต' : 'ห้อง ' + r} (${counts[r]})`).join(', ')}`);
+    if (counts.skip) {
+      const top = Math.max(...Object.values(counts));
+      if (counts.skip === top) {
+        g.news = '🙅 ส่วนใหญ่เลือกไม่โหวต คืนนี้ไม่มีใครถูกรุมประชาทัณฑ์';
+        log(g.news);
+        return afterDusk();
+      }
+      delete counts.skip;
+    }
     if (tops.length > 1) {
       if (!g.tied) {
         g.tied = true; g.candidates = tops; g.votes = {};
@@ -2914,7 +2928,7 @@ var qrcode = function() {
     const g = S.g;
     if (parityCheck()) return;
     if (g.day >= DAYS) return finish('killer', `ครบ ${DAYS} วันแล้วยังจับฆาตกรไม่ได้ ฝ่ายฆาตกรชนะ!`);
-    S.phase = 'night'; g.actions = {};
+    S.phase = 'night'; g.actions = {}; g.pre = false; g.noted = {};
     log(`🌙 คืนที่ ${g.day} ทุกคนทำภารกิจลับบนมือถือ`);
   }
 
@@ -2928,6 +2942,7 @@ var qrcode = function() {
       case 'cleaner': return +a.col >= 1 && +a.col <= COLS ? { col: +a.col } : null;
       case 'detective': case 'accomplice': return alive(a.target) && a.target !== id ? { target: a.target } : null;
       case 'killer': {
+        if (!g.pre && whoAll('accomplice').length) return null;
         const own = g.players.filter(x => teamOf(x) === 'killer' && alive(x)).map(x => g.room[x]);
         return rooms.includes(+a.room) && !own.includes(+a.room) && !g.board[+a.room] ? { room: +a.room } : null;
       }
@@ -2937,62 +2952,74 @@ var qrcode = function() {
 
   function checkNight() {
     if (S.phase !== 'night') return;
-    const need = aliveIds().filter(id => P(id) && P(id).connected);
-    if (need.every(id => S.g.actions[id])) resolveNight();
+    const g = S.g;
+    // the killer may act as soon as every accomplice has submitted
+    if (!g.pre && whoAll('accomplice').filter(online).every(id => g.actions[id])) g.pre = true;
+    const need = aliveIds().filter(online);
+    if (need.every(id => g.actions[id])) resolveNight();
+  }
+
+  // each role gets its own result right after submitting (based on the rooms at that moment)
+  function instant(id, final) {
+    const g = S.g, a = g.actions[id], role = g.roles[id], day = g.day;
+    if (!a || g.noted[id] || !alive(id)) return;
+    // maid, window cleaner and witness only learn their result once the whole night is resolved
+    if (LATE.includes(role) && !final) return;
+    const count = fn => aliveIds().filter(x => fn(g.room[x])).length;
+    switch (role) {
+      case 'drunk':
+        if (a.move) {
+          const pool = openRooms().filter(r => !g.board[r] && !g.players.some(x => alive(x) && g.room[x] === r));
+          if (pool.length) { const nr = pick(pool); note(id, `คืนที่ ${day}: 🍺 ย้ายจากห้อง ${g.room[id]} ไปห้อง ${nr}`); g.room[id] = nr; }
+          else note(id, `คืนที่ ${day}: 🍺 ไม่มีห้องว่างให้ย้าย`);
+        } else note(id, `คืนที่ ${day}: 🍺 ไม่ย้ายห้อง`);
+        break;
+      case 'locksmith': note(id, `คืนที่ ${day}: 🔐 ล็อกห้อง ${a.room} แล้ว`); break;
+      case 'maid': note(id, `คืนที่ ${day}: 🧹 ชั้น ${a.floor} มีคนรอด ${count(r => floorOf(r) === a.floor)} คน`); break;
+      case 'cleaner': note(id, `คืนที่ ${day}: 🪟 แนวที่ ${a.col} มีคนรอด ${count(r => colOf(r) === a.col)} คน`); break;
+      case 'detective': if (alive(a.target)) note(id, `คืนที่ ${day}: 🔍 ${nm(a.target)} พักอยู่ชั้น ${floorOf(g.room[a.target])}`); break;
+      case 'accomplice': {
+        if (!alive(a.target)) break;
+        const t = `คืนที่ ${day}: 🦹 ${nm(id)} ตรวจพบว่า ${nm(a.target)} พักอยู่ชั้น ${floorOf(g.room[a.target])}`;
+        note(id, t); whoAll('killer').forEach(k => note(k, t));
+        break;
+      }
+      case 'killer': note(id, `คืนที่ ${day}: 🔪 เลือกลงมือที่ห้อง ${a.room} (ผลประกาศตอนเช้า)`); break;
+      case 'witness': {
+        const k = whoAll('killer')[0], ka = k && g.actions[k];
+        const ls = whoAll('locksmith')[0], la = ls && g.actions[ls];
+        const target = ka ? ka.room : null, lock = la ? la.room : null;
+        let res = '❌ ไม่เห็นอะไร';
+        if (target && target !== lock && floorOf(target) === a.floor) {
+          const kf = floorOf(g.room[k]);
+          res = kf > a.floor ? '👍 ห้องฆาตกรอยู่สูงกว่าชั้นนี้' : kf < a.floor ? '👎 ห้องฆาตกรอยู่ต่ำกว่าชั้นนี้' : '✊ ห้องฆาตกรอยู่ชั้นเดียวกันนี้';
+        }
+        note(id, `คืนที่ ${day}: 👁️ เฝ้าชั้น ${a.floor}: ${res}`);
+        break;
+      }
+    }
+    g.noted[id] = true;
   }
 
   function resolveNight() {
-    const g = S.g, A = role => { const id = whoIs(role); return id && alive(id) ? [id, g.actions[id]] : [null, null]; };
-    const day = g.day;
-    // 1 drunk
-    let [id, a] = A('drunk');
-    if (id && a && a.move) {
-      const pool = openRooms().filter(r => !g.board[r] && !g.players.some(x => alive(x) && g.room[x] === r));
-      if (pool.length) { const nr = pick(pool); note(id, `คืนที่ ${day}: 🍺 ย้ายจากห้อง ${g.room[id]} ไปห้อง ${nr}`); g.room[id] = nr; }
-      else note(id, `คืนที่ ${day}: 🍺 ไม่มีห้องว่างให้ย้าย`);
-    } else if (id) note(id, `คืนที่ ${day}: 🍺 ไม่ย้ายห้อง`);
-    // 2 locksmith
-    [id, a] = A('locksmith');
-    const lock = id && a ? a.room : null;
-    if (id) { g.lastLock = lock; if (lock) note(id, `คืนที่ ${day}: 🔐 ล็อกห้อง ${lock}`); }
-    const count = fn => aliveIds().filter(x => fn(g.room[x])).length;
-    // 3 maid
-    [id, a] = A('maid');
-    if (id && a) note(id, `คืนที่ ${day}: 🧹 ชั้น ${a.floor} มีคนรอด ${count(r => floorOf(r) === a.floor)} คน`);
-    // 4 window cleaner
-    [id, a] = A('cleaner');
-    if (id && a) note(id, `คืนที่ ${day}: 🪟 แนวที่ ${a.col} มีคนรอด ${count(r => colOf(r) === a.col)} คน`);
-    // 5 detective, 6 accomplice
-    for (const role of ['detective', 'accomplice']) {
-      [id, a] = A(role);
-      if (id && a && alive(a.target)) note(id, `คืนที่ ${day}: ${ROLES[role].i} ${nm(a.target)} พักอยู่ชั้น ${floorOf(g.room[a.target])}`);
+    const g = S.g;
+    aliveIds().filter(id => !LATE.includes(g.roles[id])).forEach(id => instant(id, true));
+    const ls = whoAll('locksmith')[0], la = ls && g.actions[ls];
+    const lock = la ? la.room : null;
+    if (ls) g.lastLock = lock;
+    const k = whoAll('killer')[0], ka = k && g.actions[k];
+    const target = ka ? ka.room : null;
+    if (!target || target === lock) g.news = '🌅 เช้าวันใหม่: เมื่อคืนไม่มีเหตุการณ์';
+    else {
+      const victim = occupant(target);
+      if (victim) { g.dead.push(victim); g.board[target] = 'murder'; g.news = `🌅 เช้าวันใหม่: พบศพที่ห้อง ${target} ${nm(victim)} ถูกฆาตกรรม!`; }
+      else { g.board[target] = 'empty'; g.news = `🌅 เช้าวันใหม่: ฆาตกรบุกห้อง ${target} แต่เป็นห้องว่าง`; }
     }
-    // 6 killer
-    [id, a] = A('killer');
-    const killer = id, target = id && a ? a.room : null;
-    let struck = false;
-    if (target) {
-      if (target === lock) { g.news = '🌅 เช้าวันใหม่: เมื่อคืนไม่มีเหตุการณ์'; }
-      else {
-        struck = true;
-        const victim = occupant(target);
-        if (victim) { g.dead.push(victim); g.board[target] = 'murder'; g.news = `🌅 เช้าวันใหม่: พบศพที่ห้อง ${target} ${nm(victim)} ถูกฆาตกรรม!`; }
-        else { g.board[target] = 'empty'; g.news = `🌅 เช้าวันใหม่: ฆาตกรบุกห้อง ${target} แต่เป็นห้องว่าง`; }
-      }
-      note(killer, `คืนที่ ${day}: 🔪 ลงมือที่ห้อง ${target}${target === lock ? ' แต่ประตูถูกล็อก!' : ''}`);
-    } else g.news = '🌅 เช้าวันใหม่: เมื่อคืนไม่มีเหตุการณ์';
-    // 7 witness
-    [id, a] = A('witness');
-    if (id && a) {
-      let res = '❌ ไม่เห็นอะไร';
-      if (struck && floorOf(target) === a.floor) {
-        const kf = floorOf(g.room[killer]);
-        res = kf > a.floor ? '👍 ห้องฆาตกรอยู่สูงกว่าชั้นนี้' : kf < a.floor ? '👎 ห้องฆาตกรอยู่ต่ำกว่าชั้นนี้' : '✊ ห้องฆาตกรอยู่ชั้นเดียวกันนี้';
-      }
-      note(id, `คืนที่ ${day}: 👁️ เฝ้าชั้น ${a.floor}: ${res}`);
-    }
+    if (k && target === lock && target) note(k, `คืนที่ ${g.day}: 🔐 ห้อง ${target} ถูกล็อก ลงมือไม่สำเร็จ!`);
+    // late roles: counted after the drunk's move and the murder
+    aliveIds().filter(id => LATE.includes(g.roles[id])).forEach(id => instant(id, true));
     log(g.news);
-    g.actions = {};
+    g.actions = {}; g.noted = {};
     if (parityCheck()) return;
     g.day++;
     startDay();
@@ -3004,6 +3031,9 @@ var qrcode = function() {
       case 'start':
         if (isH && (S.phase === 'lobby' || S.phase === 'result')) startGame(pid);
         break;
+      case 'floors':
+        if (isH && (S.phase === 'lobby' || S.phase === 'result')) S.floors = a.v ? Math.min(BUILDING, Math.max(1, +a.v)) : null;
+        break;
       case 'lobby':
         if (isH && S.phase === 'result') S.phase = 'lobby';
         break;
@@ -3012,8 +3042,8 @@ var qrcode = function() {
         break;
       case 'vote': {
         if (S.phase !== 'vote' || !alive(pid)) break;
-        const r = +a.room;
-        const ok = g.candidates ? g.candidates.includes(r) : (openRooms().includes(r) && !g.board[r]);
+        const r = a.room === 'skip' ? 'skip' : +a.room;
+        const ok = r === 'skip' || (g.candidates ? g.candidates.includes(r) : (openRooms().includes(r) && !g.board[r]));
         if (!ok) break;
         g.votes[pid] = r;
         checkVotes();
@@ -3027,11 +3057,15 @@ var qrcode = function() {
         const act = validAction(pid, a.a || {});
         if (!act) { tell(pid, 'เลือกไม่ได้ ลองใหม่อีกครั้ง'); break; }
         g.actions[pid] = act;
+        instant(pid, false);
         checkNight();
         break;
       }
       case 'forceNight':
-        if (isH && S.phase === 'night') resolveNight();
+        if (isH && S.phase === 'night') {
+          if (!g.pre && whoAll('accomplice').length && !whoAll('killer').some(k => g.actions[k])) { g.pre = true; tell(pid, 'ข้ามผู้ช่วยแล้ว รอฆาตกรเลือกห้อง'); }
+          else resolveNight();
+        }
         break;
       case 'kick':
         if (isH && a.target !== S.hostId && (S.phase === 'lobby' || S.phase === 'result')) {
@@ -3052,9 +3086,9 @@ var qrcode = function() {
   function startHost(existing) {
     isHost = true;
     if (existing) { S = existing; S.players.forEach(p => p.connected = p.id === me.id); }
-    else { S = { code: PartyNet.newCode(), phase: 'lobby', hostId: me.id, players: [], g: null, n: 0 }; addPlayer(me.id, me.name); }
+    else { S = { code: (TEST && qs.get('hostcode')) || PartyNet.newCode(), phase: 'lobby', hostId: me.id, players: [], g: null, n: 0 }; addPlayer(me.id, me.name); }
     code = S.code;
-    localStorage.setItem('hotel.session', JSON.stringify({ code, host: true, t: Date.now() }));
+    localStorage.setItem(NS + 'hotel.session', JSON.stringify({ code, host: true, t: Date.now() }));
     status = 'connecting';
     net = PartyNet.host('hotel', code, {
       onOpen() { status = 'open'; broadcast(); },
@@ -3095,7 +3129,7 @@ var qrcode = function() {
 
   function startJoin(c, resuming) {
     isHost = false; code = c.toUpperCase(); status = 'connecting';
-    localStorage.setItem('hotel.session', JSON.stringify({ code, host: false, t: Date.now() }));
+    localStorage.setItem(NS + 'hotel.session', JSON.stringify({ code, host: false, t: Date.now() }));
     render();
     net = PartyNet.join('hotel', code, {
       onOpen() { status = 'open'; resumeTries = 0; net.send({ t: 'hello', id: me.id, name: me.name }); render(); },
@@ -3109,7 +3143,7 @@ var qrcode = function() {
         if (t === 'no-room') {
           if (resuming && resumeTries++ < 15) { net.destroy(); setTimeout(() => startJoin(code, true), 3000); return; }
           net.destroy(); net = null; V = null; status = 'idle';
-          localStorage.removeItem('hotel.session');
+          localStorage.removeItem(NS + 'hotel.session');
           toast(`ไม่พบห้อง ${code} ลองเช็กรหัสอีกครั้ง`);
           render();
         } else if (t === 'host-gone') { status = 'lost'; render(); }
@@ -3121,8 +3155,8 @@ var qrcode = function() {
     if (!silent && isHost && !confirm('ออกจากห้อง? ห้องจะถูกปิดและทุกคนจะหลุดจากเกม')) return;
     if (!isHost && net) net.send({ t: 'act', a: { t: 'leave' } });
     setTimeout(() => { if (net) net.destroy(); net = null; }, 200);
-    if (isHost && S) localStorage.removeItem('hotel.host.' + S.code);
-    localStorage.removeItem('hotel.session');
+    if (isHost && S) localStorage.removeItem(NS + 'hotel.host.' + S.code);
+    localStorage.removeItem(NS + 'hotel.session');
     V = null; S = null; isHost = false; status = 'idle';
     history.replaceState(null, '', location.pathname + keepParams());
     render();
@@ -3212,6 +3246,18 @@ var qrcode = function() {
       <div class="muted small" style="margin-top:6px">5 บทเริ่มต้น: 🔪 ฆาตกร, 🔍 นักสืบ, 🧹 แม่บ้าน, 🔐 ช่างกุญแจ, 👁️ พยาน · โรงแรมมีชั้นละ ${COLS} ห้อง</div>`;
   }
 
+  function floorPanel(host, online) {
+    const n = Math.min(Math.max(online, MIN_PLAYERS), MAX_PLAYERS);
+    const f = floorsFor(n, V.floorsSetting), lo = minFloors(n);
+    return `<div class="panel stack"><div><b>🏨 จำนวนชั้นที่เปิด</b> <span class="muted small">(ชั้นละ ${COLS} ห้อง · ${V.floorsSetting ? 'ตั้งเอง' : 'อัตโนมัติตามตาราง'})</span></div>
+      <div class="row" style="align-items:center">
+        <button class="secondary" data-act="floors" data-v="${f - 1}" ${host && f > lo ? '' : 'disabled'}>➖</button>
+        <div class="center" style="font-size:1.6rem;font-weight:800">${f} ชั้น</div>
+        <button class="secondary" data-act="floors" data-v="${f + 1}" ${host && f < BUILDING ? '' : 'disabled'}>➕</button></div>
+      <div class="center muted small">${f * COLS} ห้อง · พบศพก่อนเกม ${bodiesFor(f)} ห้อง · สำหรับ ${n} คนเปิดได้ ${lo}–${BUILDING} ชั้น</div>
+      ${host && V.floorsSetting ? '<button class="small ghost" data-act="floors" data-v="0">↩️ กลับไปใช้ค่าตามตาราง</button>' : ''}</div>`;
+  }
+
   function renderLobby() {
     const host = V.me === V.hostId;
     const online = V.players.filter(p => p.connected).length;
@@ -3224,6 +3270,7 @@ var qrcode = function() {
         <div class="row" style="margin-top:10px"><button class="secondary" data-act="share">🔗 แชร์ลิงก์เชิญ</button></div>
       </div>
       <div class="panel"><h3>ผู้เข้าพัก (${online} คน)</h3>${playerList()}</div>
+      ${floorPanel(host, online)}
       <div class="panel"><h3>📋 ตารางการเล่น</h3>${tableHtml(online)}</div>
       <div class="panel stack">
         ${host ? `<button class="good" data-act="start" ${ok ? '' : 'disabled'}>🚀 เปิดโรงแรม เริ่มเกม</button>
@@ -3247,8 +3294,8 @@ var qrcode = function() {
     const g = V.g; opts = opts || {};
     const mates = g.team ? Object.fromEntries(g.team.filter(t => t.id !== V.me).map(t => [t.room, t])) : {};
     let html = '<div class="hotel">';
-    for (let f = BUILDING; f >= 1; f--) {
-      if (f > g.floors) { html += `<div class="floor closed"><div class="fl">ชั้น ${f}</div><div class="shut">🚧 ปิดปรับปรุง</div></div>`; continue; }
+    if (g.floors < BUILDING) html += `<div class="floor closed"><div class="fl">ชั้น ${g.floors + 1}${g.floors + 1 < BUILDING ? '–' + BUILDING : ''}</div><div class="shut">🚧 ปิดปรับปรุง</div></div>`;
+    for (let f = g.floors; f >= 1; f--) {
       html += `<div class="floor"><div class="fl">ชั้น ${f}</div>`;
       for (let c = 1; c <= COLS; c++) {
         const r = f * 100 + c, st = g.board[r];
@@ -3262,7 +3309,7 @@ var qrcode = function() {
       }
       html += '</div>';
     }
-    html += `<div class="cols">${[1, 2, 3, 4].map(c => `<div>แนว ${c}</div>`).join('')}</div></div>
+    html += `<div class="cols">${Array.from({ length: COLS }, (_, i) => `<div>แนว ${i + 1}</div>`).join('')}</div></div>
       <div class="legend"><span>💀 พบศพก่อนเกม</span><span>🚪 ห้องว่าง</span><span>⚖️ ถูกรุมประชาทัณฑ์</span><span>🔪 ถูกฆาตกรรม</span><span>⭐ ห้องคุณ</span>${g.team ? '<span>🦹 เพื่อนร่วมทีม</span>' : ''}${g.lastLock ? '<span style="color:#6fb6ff">▢ ห้องที่คุณล็อกคืนก่อน</span>' : ''}</div>`;
     return html;
   }
@@ -3284,8 +3331,8 @@ var qrcode = function() {
   function nightPanel() {
     const g = V.g, role = g.role, n = g.night;
     if (!g.inGame || !g.alive) return `<div class="panel center">🌙 กลางคืน… ผู้เล่นที่ยังรอดกำลังทำภารกิจลับ (ส่งแล้ว ${n.done.length} คน)</div>`;
-    if (n.mine) return `<div class="panel center stack"><div style="font-size:2rem">😴</div><div>ส่งภารกิจแล้ว หลับตารอเช้า…</div>
-      <div class="muted small">ส่งแล้ว ${n.done.length}/${g.players.filter(x => !g.dead.includes(x)).length} คน · ผลจะขึ้นใน "สมุดลับ" ตอนเช้า</div>
+    if (n.mine) return `<div class="panel center stack"><div style="font-size:2rem">😴</div><div>ส่งภารกิจแล้ว ดูผลใน "สมุดลับ" ด้านล่าง แล้วหลับตารอเช้า…</div>
+      <div class="muted small">ส่งแล้ว ${n.done.length}/${g.players.filter(x => !g.dead.includes(x)).length} คน${['maid', 'cleaner', 'witness'].includes(g.role) ? ' · บทของคุณจะได้ผลตอนเช้า หลังทุกคนทำภารกิจเสร็จ' : ''}</div>
       ${V.me === V.hostId ? '<button class="small ghost" data-act="forceNight">ข้ามคนที่ไม่ตอบ แล้วไปตอนเช้าเลย</button>' : ''}</div>`;
     const R = ROLES[role];
     const submit = (label, ready) => `<button class="good" data-act="submitNight" ${ready ? '' : 'disabled'}>${label}</button>`;
@@ -3293,7 +3340,11 @@ var qrcode = function() {
     const others = g.players.filter(x => x !== V.me && !g.dead.includes(x));
     if (role === 'drunk') body = `<div>คืนนี้จะย้ายห้องไหม? (ระบบจะสุ่มห้องว่างใหม่ให้)</div>
       <div class="choices"><button class="${ui.sel === 'yes' ? 'on' : ''}" data-act="sel" data-v="yes">👍 ย้าย</button><button class="${ui.sel === 'no' ? 'on' : ''}" data-act="sel" data-v="no">👎 ไม่ย้าย</button></div>${submit('ยืนยัน', ui.sel)}`;
-    else if (role === 'locksmith' || role === 'killer') {
+    else if (role === 'killer' && n.waitAccomplice) {
+      return `<div class="panel stack center"><h3>${R.i} ภารกิจคืนนี้: ${R.n}</h3><div style="font-size:2rem">⏳</div>
+        <div>รอผู้ช่วยฆาตกรตรวจสอบก่อน แล้วข้อมูลจะขึ้นใน "สมุดลับ" ของคุณ จากนั้นค่อยเลือกห้องที่จะลงมือ</div>
+        ${V.me === V.hostId ? '<button class="small ghost" data-act="forceNight">ข้ามผู้ช่วย (ถ้าหลุดหรือไม่ตอบ)</button>' : ''}</div>`;
+    } else if (role === 'locksmith' || role === 'killer') {
       body = `<div>${role === 'killer' ? 'เลือกห้องที่จะลงมือ' : 'เลือกห้องที่จะล็อก' + (g.lastLock ? ` (ห้ามห้อง ${g.lastLock})` : '')}</div>
         ${board({ allowed: r => role === 'killer' ? !g.board[r] && !(g.team || []).some(t => !g.dead.includes(t.id) && t.room === r) : r !== g.lastLock, sel: ui.sel })}
         ${submit(ui.sel ? (role === 'killer' ? `🔪 ลงมือห้อง ${ui.sel}` : `🔐 ล็อกห้อง ${ui.sel}`) : 'แตะเลือกห้องบนผัง', ui.sel)}`;
@@ -3301,7 +3352,7 @@ var qrcode = function() {
     } else if (role === 'maid' || role === 'witness') body = `<div>${role === 'maid' ? 'เลือกชั้นที่จะนับคนรอด' : 'เลือกชั้นที่จะเฝ้า'}</div>
       <div class="choices">${Array.from({ length: g.floors }, (_, i) => i + 1).reverse().map(f => `<button class="${ui.sel === f ? 'on' : ''}" data-act="sel" data-v="${f}" data-num="1">ชั้น ${f}</button>`).join('')}</div>${submit('ยืนยัน', ui.sel)}`;
     else if (role === 'cleaner') body = `<div>เลือกแถวแนวตั้งที่จะเช็ดกระจก</div>
-      <div class="choices">${[1, 2, 3, 4].map(c => `<button class="${ui.sel === c ? 'on' : ''}" data-act="sel" data-v="${c}" data-num="1">แนว ${c}</button>`).join('')}</div>${submit('ยืนยัน', ui.sel)}`;
+      <div class="choices">${Array.from({ length: COLS }, (_, i) => i + 1).map(c => `<button class="${ui.sel === c ? 'on' : ''}" data-act="sel" data-v="${c}" data-num="1">แนว ${c}</button>`).join('')}</div>${submit('ยืนยัน', ui.sel)}`;
     else if (role === 'detective' || role === 'accomplice') body = `<div>เลือกผู้เล่นที่อยากรู้ว่าพักชั้นไหน</div>
       <div class="choices">${others.map(id => `<button class="${ui.sel === id ? 'on' : ''}" data-act="sel" data-v="${id}">${esc(name(id))}</button>`).join('')}</div>${submit('ยืนยัน', ui.sel)}`;
     else body = `<div class="muted">คุณไม่มีภารกิจกลางคืน กดปุ่มด้านล่างเพื่อหลับ (ทำท่าเหมือนกำลังเล่น จะได้ไม่มีใครจับได้)</div>${submit('😴 หลับ', true)}`;
@@ -3315,8 +3366,9 @@ var qrcode = function() {
     return `<div class="panel stack">
       <h2 class="center">🌆 พลบค่ำ: โหวตห้องที่จะรุมประชาทัณฑ์</h2>
       ${vt.candidates ? `<div class="banner">⚖️ คะแนนเสมอ! โหวตใหม่เฉพาะห้อง ${vt.candidates.join(', ')} (ถ้าเสมออีก คืนนี้ไม่มีใครโดน)</div>` : ''}
-      ${can ? `<div class="center small">แตะห้องบนผัง ${vt.my ? `· คุณโหวตห้อง <b>${vt.my}</b> (เปลี่ยนได้)` : ''}</div>
-        ${board({ allowed: r => vt.candidates ? vt.candidates.includes(r) : !g.board[r], sel: vt.my })}` : `<div class="center muted">คุณตกรอบแล้ว ดูอย่างเดียวนะ</div>${board()}`}
+      ${can ? `<div class="center small">แตะห้องบนผัง หรือเลือกไม่โหวต ${vt.my ? `· คุณเลือก <b>${vt.my === 'skip' ? 'ไม่โหวต' : 'ห้อง ' + vt.my}</b> (เปลี่ยนได้)` : ''}</div>
+        ${board({ allowed: r => vt.candidates ? vt.candidates.includes(r) : !g.board[r], sel: vt.my })}
+        <button class="${vt.my === 'skip' ? '' : 'secondary'}" data-act="skipVote">🙅 ไม่โหวตใครเลย${vt.my === 'skip' ? ' ✓' : ''}</button>` : `<div class="center muted">คุณตกรอบแล้ว ดูอย่างเดียวนะ</div>${board()}`}
       <div class="center muted small">โหวตแล้ว ${vt.voted.length}/${aliveCount} คน · ${g.players.filter(x => !g.dead.includes(x)).map(x => (vt.voted.includes(x) ? '✅' : '⌛') + esc(name(x))).join(' ')}</div>
       ${V.me === V.hostId ? '<button class="secondary" data-act="tally">นับคะแนนเลย</button>' : ''}
     </div>`;
@@ -3358,6 +3410,7 @@ var qrcode = function() {
       <div class="panel"><h3>🗝️ เฉลยทุกคน</h3><ul class="players">${g.reveal.map(x => `<li><span class="name">${esc(name(x.id))}${g.dead.includes(x.id) ? ' 💀' : ''}</span><span>${ROLES[x.role].i} ${ROLES[x.role].n}</span><span class="muted small" style="min-width:4em;text-align:right">ห้อง ${x.room}</span></li>`).join('')}</ul></div>
       <div class="panel"><h3>🏨 ผังสุดท้าย</h3>${board()}</div>
       <div class="panel"><h3>🏆 คะแนนรวม</h3>${playerList({ sort: true })}<div class="muted small" style="margin-top:6px">ฝ่ายที่ชนะได้ +1 ทุกคน · คนเมาชนะได้ +3</div></div>
+      ${host ? floorPanel(true, V.players.filter(p => p.connected).length) : ''}
       ${host ? `<div class="panel stack"><button class="good" data-act="start">🔁 เล่นเกมใหม่ (สุ่มบทใหม่)</button><button class="secondary" data-act="lobby">กลับห้องรอ (เชิญคนเพิ่ม)</button></div>` : '<div class="center muted">⏳ รอหัวห้องเริ่มเกมใหม่…</div>'}
       <div class="panel"><h3>บันทึกเหตุการณ์</h3><div class="log">${g.log.slice().reverse().map(l => `<div>${esc(l)}</div>`).join('')}</div></div>
       <button class="ghost" data-act="leave">ออกจากห้อง</button>`);
@@ -3381,11 +3434,16 @@ var qrcode = function() {
         <li>ทุกคนที่รอดโหวต <b>เลขห้อง</b> ที่สงสัย ห้องที่ได้คะแนนมากที่สุดคือ:</li>
         <li>ห้องฆาตกร → ผู้บริสุทธิ์ชนะ · ห้องคนเมา → คนเมาชนะ</li>
         <li>ห้องว่าง → ขึ้นป้าย 🚪 · มีคนอยู่ → คนนั้นตกรอบ (ไม่เปิดบทบาท) ขึ้นป้าย ⚖️</li>
+        <li>เลือก "ไม่โหวตใครเลย" ได้ ถ้าคนไม่โหวตมากที่สุด (หรือเสมอ) คืนนั้นไม่มีใครโดน</li>
         <li>คะแนนเสมอ โหวตใหม่เฉพาะห้องที่เสมอ 1 ครั้ง ถ้าเสมออีกจะไม่มีใครโดน</li></ul>
       <h3>🌙 กลางคืน (ทำลับบนมือถือ ห้ามส่งเสียง)</h3><ul>
         ${ORDER.map((r, i) => `<li>${i + 1}. ${ROLES[r].i} <b>${ROLES[r].n}</b>: ${ROLES[r].d}</li>`).join('')}
         <li>🧳 <b>นักท่องเที่ยว</b>: ไม่มีภารกิจ แค่กดหลับ</li>
-        <li>แอปคิดผลตามลำดับด้านบน เช่น คนเมาย้ายห้องก่อน แล้วนักสืบจึงเห็นห้องใหม่</li></ul>
+        <li>แอปคิดผลตามลำดับด้านบน เช่น คนเมาย้ายห้องก่อน แล้วนักสืบจึงเห็นห้องใหม่</li>
+        <li>ผู้ช่วยฆาตกรต้องทำก่อน ฆาตกรจะเห็นผลที่ผู้ช่วยตรวจได้ แล้วค่อยเลือกห้องลงมือ</li>
+        <li>คนเมา ช่างกุญแจ นักสืบ ผู้ช่วย และฆาตกร ได้ผลทันทีที่กดส่ง (ข้อมูล ณ ตอนกด ถ้าคนเมาย้ายทีหลัง จะเป็นห้องก่อนย้าย)</li>
+        <li>แม่บ้าน ช่างเช็ดกระจก และพยาน ได้ผลตอนเช้า หลังทุกคนทำเสร็จ (นับหลังคนเมาย้ายและหลังการฆาตกรรมแล้ว)</li>
+        <li>ช่างกุญแจกับฆาตกรเลือกห้องเดียวกันได้ ถ้าตรงกัน ห้องนั้นจะไม่ถูกฆ่า</li></ul>
       <h3>🌅 เช้าวันใหม่</h3><ul>
         <li>ห้องที่ถูกลงมือมีคน → คนนั้นตกรอบ ขึ้นป้าย 🔪 · ห้องว่าง → ขึ้นป้าย 🚪</li>
         <li>ถ้าตรงกับห้องที่ช่างกุญแจล็อก → "เมื่อคืนไม่มีเหตุการณ์"</li>
@@ -3426,9 +3484,11 @@ var qrcode = function() {
       }
       case 'start': act({ t: 'start' }); break;
       case 'lobby': act({ t: 'lobby' }); break;
+      case 'floors': act({ t: 'floors', v: +d.v }); break;
       case 'kick': if (confirm(`เชิญ ${name(d.id)} ออกจากห้อง?`)) act({ t: 'kick', target: d.id }); break;
       case 'reveal': ui.reveal = !ui.reveal; render(); break;
       case 'toVote': if (confirm('จบช่วงคุย แล้วไปโหวตเลย?')) act({ t: 'toVote' }); break;
+      case 'skipVote': act({ t: 'vote', room: 'skip' }); break;
       case 'tally': if (confirm('นับคะแนนจากคนที่โหวตแล้วตอนนี้เลย?')) act({ t: 'tally' }); break;
       case 'forceNight': if (confirm('ข้ามคนที่ยังไม่ส่งภารกิจ แล้วไปตอนเช้าเลย?')) act({ t: 'forceNight' }); break;
       case 'sel': ui.sel = d.num ? +d.v : d.v; render(); break;
@@ -3449,18 +3509,26 @@ var qrcode = function() {
     }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'code') document.querySelector('[data-act="join"]').click(); });
-  window.addEventListener('beforeunload', e => { if (isHost && S && S.players.some(p => p.connected && p.id !== me.id)) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('beforeunload', e => { if (isHost && !TEST && S && S.players.some(p => p.connected && p.id !== me.id)) { e.preventDefault(); e.returnValue = ''; } });
   setInterval(() => { const el = document.getElementById('timer'); if (!el || !V || !V.g) return; el.textContent = fmt(leftNow()); el.className = 'timer ' + (V.g.paused ? 'paused' : leftNow() < 30000 ? 'low' : ''); }, 250);
 
   // ================================================================ boot
-  const sess = JSON.parse(localStorage.getItem('hotel.session') || 'null');
+  if (TEST) {
+    me.name = qs.get('autoname') || me.name || 'ผู้เล่น';
+    me.id = 'test' + qs.get('as') + '-' + (qs.get('hostcode') || qs.get('room') || '');
+    if (qs.get('hostcode')) startHost(null);
+    else if (qs.get('room')) setTimeout(() => startJoin(qs.get('room'), true), 1500 + 300 * (+qs.get('as') || 0));
+  } else {
+  const sess = JSON.parse(localStorage.getItem(NS + 'hotel.session') || 'null');
   const fresh = sess && Date.now() - sess.t < 4 * 3600 * 1000;
   const linkRoom = (qs.get('room') || '').toUpperCase();
   if (fresh && sess.host && (!linkRoom || linkRoom === sess.code)) {
-    const saved = JSON.parse(localStorage.getItem('hotel.host.' + sess.code) || 'null');
+    const saved = JSON.parse(localStorage.getItem(NS + 'hotel.host.' + sess.code) || 'null');
     if (saved) startHost(saved); else render();
   } else if (fresh && !sess.host && me.name && (!linkRoom || linkRoom === sess.code)) startJoin(sess.code, true);
   else render();
+
+  }
 
   window.__hotel = { get V() { return V; }, get S() { return S; }, me };
 })();
