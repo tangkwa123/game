@@ -1,0 +1,3608 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16122b">
+  <title>ขุมทองหักหลัง 💰 · บ้านเกมปาร์ตี้</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&display=swap');
+
+:root {
+  --bg: #16122b;
+  --bg2: #221c40;
+  --card: #2c2552;
+  --line: #3d3470;
+  --text: #f4f1ff;
+  --muted: #a89fd0;
+  --accent: #ffcc3d;
+  --accent2: #ff5e7e;
+  --good: #3ddc97;
+  --bad: #ff5e5e;
+  --radius: 18px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+html { background: var(--bg); }
+body {
+  font-family: 'Kanit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 20% 0%, #3a2470 0%, var(--bg) 55%) fixed;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+}
+a { color: var(--accent); }
+.wrap { max-width: 560px; margin: 0 auto; padding: 18px 16px 90px; }
+h1, h2, h3 { margin: .2em 0 .4em; line-height: 1.25; }
+h1 { font-size: 1.9rem; font-weight: 800; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.center { text-align: center; }
+.row { display: flex; gap: 10px; align-items: center; }
+.row > * { flex: 1; }
+.stack > * + * { margin-top: 12px; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 14px 0;
+}
+
+button, .btn {
+  font: inherit;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 14px;
+  padding: 13px 18px;
+  background: var(--accent); color: #241a00; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  width: 100%;
+  transition: transform .08s, opacity .2s;
+}
+button:active { transform: scale(.97); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--line); }
+button.danger { background: var(--accent2); color: #fff; }
+button.good { background: var(--good); color: #002414; }
+button.ghost { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+button.small { padding: 7px 12px; font-size: .85rem; width: auto; border-radius: 10px; }
+
+input[type=text] {
+  font: inherit; width: 100%;
+  padding: 13px 14px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--bg2); color: var(--text);
+  outline: none;
+}
+input[type=text]:focus { border-color: var(--accent); }
+input.code { text-transform: uppercase; letter-spacing: .4em; text-align: center; font-size: 1.5rem; font-weight: 600; }
+
+/* hub */
+.hub-head { text-align: center; padding: 26px 0 8px; }
+.hub-head .logo { font-size: 3.2rem; }
+.game-card {
+  display: flex; gap: 14px; align-items: center;
+  background: linear-gradient(135deg, #3b2f78, #2c2552);
+  border: 1px solid var(--line); border-radius: 22px; padding: 16px;
+  color: var(--text); text-decoration: none; margin: 14px 0;
+}
+.game-card .icon { font-size: 2.8rem; width: 72px; height: 72px; display: grid; place-items: center; background: #1b1536; border-radius: 18px; flex: none; }
+.game-card .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.tag { font-size: .75rem; background: #1b1536; color: var(--muted); padding: 2px 9px; border-radius: 99px; }
+.game-card.soon { opacity: .45; pointer-events: none; }
+
+/* game */
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.topbar a { text-decoration: none; color: var(--muted); font-size: .9rem; }
+.roomcode { font-size: 2.6rem; font-weight: 800; letter-spacing: .25em; color: var(--accent); text-align: center; }
+.qr { display: flex; justify-content: center; margin: 8px 0; }
+.qr img, .qr svg { background: #fff; padding: 8px; border-radius: 12px; width: 170px; height: 170px; }
+
+.players { list-style: none; padding: 0; margin: 0; }
+.players li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 4px; border-bottom: 1px solid var(--line);
+}
+.players li:last-child { border-bottom: 0; }
+.players .name { flex: 1; }
+.players .off { opacity: .45; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); flex: none; }
+.dot.off { background: var(--bad); }
+.badge { font-size: .72rem; background: var(--accent); color: #241a00; padding: 1px 8px; border-radius: 99px; font-weight: 600; }
+.badge.me { background: #6f5cff; color: #fff; }
+.score { color: var(--accent); font-weight: 600; min-width: 2.2em; text-align: right; }
+
+.seg { display: flex; gap: 8px; }
+.seg button { background: var(--bg2); color: var(--text); border: 1px solid var(--line); padding: 10px; }
+.seg button.on { background: var(--accent); color: #241a00; border-color: var(--accent); }
+
+.timer { font-size: 2.3rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.timer.low { color: var(--accent2); animation: pulse 1s infinite; }
+.timer.paused { color: var(--muted); }
+@keyframes pulse { 50% { opacity: .55; } }
+
+/* secret card */
+.secret {
+  position: relative; border-radius: 22px; min-height: 170px;
+  display: grid; place-items: center; text-align: center; padding: 18px;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  border: 2px solid var(--line);
+}
+.secret.hidden { background: repeating-linear-gradient(45deg, #2c2552, #2c2552 12px, #312a5c 12px, #312a5c 24px); }
+.secret.agent { background: linear-gradient(160deg, #1f6b56, #134034); border-color: var(--good); }
+.secret.spy { background: linear-gradient(160deg, #7a1f3a, #3d0f1d); border-color: var(--accent2); }
+.secret .big { font-size: 3.4rem; line-height: 1.1; }
+.secret .title { font-size: 1.6rem; font-weight: 800; }
+
+.turn { text-align: center; font-size: 1.15rem; }
+.turn b { color: var(--accent); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+.choices button { background: var(--bg2); color: var(--text); border: 1px solid var(--line); }
+.choices button.on { background: var(--accent); color: #241a00; }
+.idea { background: #1b1536; border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-size: .95rem; }
+
+.locs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 7px; }
+.loc {
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px 6px; font-size: .88rem; text-align: center; cursor: pointer; color: var(--text);
+  font-weight: 400; width: auto;
+}
+.loc .e { display: block; font-size: 1.5rem; }
+.loc.struck { opacity: .3; text-decoration: line-through; }
+.loc.pick { background: var(--accent); color: #241a00; border-color: var(--accent); }
+.loc.answer { background: var(--good); color: #002414; }
+
+.result-hero { text-align: center; padding: 20px 10px; border-radius: 22px; }
+.result-hero.spy { background: linear-gradient(160deg, #7a1f3a, #3d0f1d); }
+.result-hero.agents { background: linear-gradient(160deg, #1f6b56, #134034); }
+.result-hero .big { font-size: 3.6rem; }
+
+.log { font-size: .88rem; color: var(--muted); max-height: 140px; overflow: auto; }
+.log div { padding: 2px 0; }
+
+.modal-bg { position: fixed; inset: 0; background: rgba(5, 3, 15, .78); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.modal { background: var(--bg2); width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; border-radius: 24px 24px 0 0; padding: 20px 16px 28px; border: 1px solid var(--line); }
+.rules h3 { color: var(--accent); margin-top: 1em; }
+.rules ul { padding-left: 1.2em; margin: .3em 0; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #000c; color: #fff; padding: 10px 18px; border-radius: 99px; z-index: 99; font-size: .95rem; max-width: 90vw; text-align: center; }
+.banner { background: #4a1630; border: 1px solid var(--accent2); border-radius: 12px; padding: 8px 12px; font-size: .9rem; margin: 8px 0; text-align: center; }
+.footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 30px; }
+.rolebox { margin: 8px auto 4px; background: rgba(0, 0, 0, .25); border-radius: 10px; padding: 5px 12px; display: inline-block; }
+
+/* hotel board */
+.hotel { display: flex; flex-direction: column; gap: 6px; background: #120e24; border-radius: 16px; padding: 10px; border: 1px solid var(--line); }
+.floor { display: flex; gap: 6px; align-items: stretch; }
+.floor .fl { width: 34px; flex: none; display: grid; place-items: center; color: var(--muted); font-size: .8rem; }
+.floor.closed { opacity: .35; }
+.floor.closed .shut { flex: 1; text-align: center; font-size: .85rem; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; }
+.room { flex: 1; border-radius: 10px; background: #2c2552; border: 1px solid var(--line); text-align: center; padding: 6px 2px; font-size: .8rem; line-height: 1.2; min-height: 48px; color: var(--text); font-weight: 400; width: auto; display: block; }
+.room .no { font-weight: 600; font-size: .95rem; }
+.room .st { font-size: 1.1rem; display: block; }
+.room.body, .room.empty, .room.lynch, .room.murder { background: #1b1536; color: var(--muted); }
+.room.mine { border: 2px solid var(--accent); }
+.room.mate { border: 2px solid var(--accent2); }
+.room.sel { background: var(--accent); color: #241a00; }
+.room.lock { box-shadow: inset 0 0 0 2px #6fb6ff; }
+.cols { display: flex; gap: 6px; margin-left: 40px; }
+.cols div { flex: 1; text-align: center; color: var(--muted); font-size: .75rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .78rem; color: var(--muted); margin-top: 8px; }
+.notes { font-size: .92rem; }
+.notes div { padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.notes div:last-child { border-bottom: 0; }
+.news { background: #3a2a10; border: 1px solid var(--accent); border-radius: 14px; padding: 10px 14px; text-align: center; margin: 10px 0; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+table.tbl th, table.tbl td { border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: center; }
+table.tbl tr.now td { color: var(--accent); font-weight: 600; }
+.secret.killer { background: linear-gradient(160deg, #7a1f3a, #3d0f1d); border-color: var(--accent2); }
+.secret.drunk { background: linear-gradient(160deg, #6b4a12, #3a2708); border-color: var(--accent); }
+body.monitor .wrap { max-width: 1280px; }
+.mgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+.mgrid > * > .panel:first-child, .mgrid > .panel { margin-top: 0; }
+@media (max-width: 800px) { .mgrid { grid-template-columns: 1fr; } }
+/* herd */
+textarea { width: 100%; box-sizing: border-box; background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; resize: vertical; }
+.hgroup { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; cursor: default; }
+.hgroup[data-act] { cursor: pointer; }
+.hgroup.sel { border: 2px solid var(--accent); background: #2c2552; }
+.hgroup.win { border-color: var(--good); }
+.hg-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.hg-n { font-weight: 800; font-size: 1.2rem; color: var(--accent); min-width: 1.4em; }
+.hg-m { padding: 2px 0; }
+.hg-a { font-weight: 600; }
+/* gold */
+.gchip { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1px solid #fff6; margin-right: 5px; vertical-align: -1px; box-shadow: 0 0 8px var(--c); }
+.gchip.big { width: 16px; height: 16px; flex: none; }
+.players li.dead .name { text-decoration: line-through; opacity: .6; }
+.gdead { color: var(--bad); font-size: .8rem; text-decoration: none; display: inline-block; }
+.gcolors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.gcol { padding: 8px 2px; background: #1b1536; color: var(--text); border: 2px solid var(--c); font-size: .72rem; border-radius: 10px; }
+.gcol span::before { content: ''; display: block; width: 18px; height: 18px; margin: 0 auto 3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.gcol.on { background: var(--c); color: #000; font-weight: 700; }
+.gcol:disabled { opacity: .2; }
+.gtable { border: 1px solid #ff3df0; box-shadow: 0 0 18px #ff3df044, inset 0 0 20px #00e5ff22; }
+.gphase { flex: none; background: #ff3df0; color: #1a0018; padding: 3px 12px; border-radius: 99px; font-weight: 700; }
+.timer.gt { font-size: 1.6rem; flex: none; text-align: right; color: #00e5ff; text-shadow: 0 0 10px #00e5ff88; }
+.timer.gt.low { color: var(--accent2); }
+.gpot { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.gcard { width: 44px; height: 62px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; color: #2a1a00; background: linear-gradient(160deg, #ffe680, #d99a00); box-shadow: 0 0 12px #ffcc0066; }
+.gcard.back { background: repeating-linear-gradient(45deg, #3a2a10, #3a2a10 6px, #4c3815 6px, #4c3815 12px); color: #ffcc00; border: 1px solid #ffcc0066; }
+.gvote { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.gvc { background: #1b1536; color: var(--text); border: 2px solid var(--c, var(--line)); display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; min-height: 56px; }
+.gvc.on { background: var(--c, #ff3df0); color: #000; font-weight: 700; box-shadow: 0 0 14px var(--c, #ff3df0); }
+.gvc.amb { --c: #ff3df0; }
+.gchat { max-height: 190px; overflow: auto; font-size: .9rem; background: #120e24; border-radius: 10px; padding: 8px 10px; }
+.gchat div { padding: 2px 0; }
+.gchat .sys { color: #00e5ff; font-size: .82rem; }
+
+</style>
+</head>
+<body>
+  <div class="wrap" id="app"></div>
+  <div id="modal"></div>
+  <script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+  <script>
+// Shared realtime room layer for every game in the hub.
+// One phone (the host) owns the game state; the others talk to it through free public
+// MQTT brokers over secure WebSockets. No peer-to-peer negotiation, so joining takes
+// about a second, and it works on mobile data and strict Wi-Fi networks too.
+// The host listens on every broker at once; each player uses whichever broker answers first.
+(function () {
+  const ROOT = 'th-partyhub/v2/';
+  const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const DEFAULT_BROKERS = [
+    'wss://broker.emqx.io:8084/mqtt',
+    'wss://broker.hivemq.com:8884/mqtt',
+    'wss://test.mosquitto.org:8081',
+  ];
+
+  function brokers() {
+    const p = new URLSearchParams(location.search).get('mqtt'); // override for testing
+    return p ? p.split(',') : DEFAULT_BROKERS;
+  }
+  const rid = n => { let s = ''; while (s.length < n) s += Math.random().toString(36).slice(2); return s.slice(0, n); };
+  function newCode(n = 4) { let s = ''; for (let i = 0; i < n; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return s; }
+
+  // ---------------------------------------------------------------- tiny MQTT 3.1.1 client (QoS 0)
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  function strBytes(s) { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; }
+  function packet(type, body) {
+    const out = [type]; let len = body.length;
+    do { let d = len % 128; len = Math.floor(len / 128); if (len > 0) d |= 128; out.push(d); } while (len > 0);
+    const u = new Uint8Array(out.length + body.length); u.set(out); u.set(body, out.length); return u;
+  }
+
+  class Broker {
+    constructor(url, onMessage, onState) {
+      this.url = url; this.onMessage = onMessage; this.onState = onState;
+      this.subs = new Set(); this.ready = false; this.closed = false; this.buf = new Uint8Array(0); this.backoff = 500;
+      this.connect();
+    }
+    connect() {
+      if (this.closed) return;
+      let ws;
+      try { ws = new WebSocket(this.url, 'mqtt'); } catch (e) { return this.retry(); }
+      ws.binaryType = 'arraybuffer';
+      this.ws = ws;
+      const t = setTimeout(() => { if (!this.ready) try { ws.close(); } catch (e) {} }, 8000);
+      ws.onopen = () => {
+        const id = 'ph' + rid(16);
+        const body = [...strBytes('MQTT'), 4, 2, 0, 30, ...strBytes(id)]; // clean session, keepalive 30s
+        ws.send(packet(0x10, body));
+      };
+      ws.onmessage = e => this.feed(new Uint8Array(e.data));
+      ws.onclose = ws.onerror = () => {
+        clearTimeout(t);
+        if (this.ws !== ws) return;
+        this.ws = null;
+        const was = this.ready; this.ready = false; clearInterval(this.ping);
+        if (was) this.onState(false);
+        this.retry();
+      };
+    }
+    retry() { if (this.closed) return; setTimeout(() => this.connect(), this.backoff); this.backoff = Math.min(this.backoff * 2, 5000); }
+    feed(chunk) {
+      const b = new Uint8Array(this.buf.length + chunk.length); b.set(this.buf); b.set(chunk, this.buf.length);
+      let i = 0;
+      while (true) {
+        if (b.length - i < 2) break;
+        let mult = 1, len = 0, j = i + 1, byte;
+        do { if (j >= b.length) { j = -1; break; } byte = b[j++]; len += (byte & 127) * mult; mult *= 128; } while (byte & 128);
+        if (j < 0 || j + len > b.length) break;
+        this.handle(b[i], b.subarray(j, j + len));
+        i = j + len;
+      }
+      this.buf = b.slice(i);
+    }
+    handle(h, body) {
+      const type = h >> 4;
+      if (type === 2) { // CONNACK
+        if (body[1] !== 0) return this.ws && this.ws.close();
+        this.ready = true; this.backoff = 500;
+        this.ping = setInterval(() => this.raw(new Uint8Array([0xc0, 0])), 20000);
+        for (const t of this.subs) this.sendSub(t);
+        this.onState(true);
+      } else if (type === 3) { // PUBLISH
+        const tl = (body[0] << 8) | body[1];
+        const topic = dec.decode(body.subarray(2, 2 + tl));
+        let p = 2 + tl; if ((h >> 1) & 3) p += 2;
+        let msg; try { msg = JSON.parse(dec.decode(body.subarray(p))); } catch (e) { return; }
+        this.onMessage(topic, msg);
+      }
+    }
+    raw(u) { if (this.ws && this.ws.readyState === 1) try { this.ws.send(u); return true; } catch (e) {} return false; }
+    sendSub(topic) { this.raw(packet(0x82, [0, 1 + (Math.random() * 60000 | 0), ...strBytes(topic), 0])); }
+    sub(topic) { this.subs.add(topic); if (this.ready) this.sendSub(topic); }
+    pub(topic, obj) { if (!this.ready) return false; return this.raw(packet(0x30, [...strBytes(topic), ...enc.encode(JSON.stringify(obj))])); }
+    close() { this.closed = true; clearInterval(this.ping); try { this.raw(new Uint8Array([0xe0, 0])); this.ws && this.ws.close(); } catch (e) {} }
+  }
+
+  // ---------------------------------------------------------------- host
+  // h: { onOpen(), onData(connId, msg), onClose(connId), onError(type) }
+  function host(game, code, h) {
+    const base = ROOT + game + '/' + code.toUpperCase();
+    const conns = new Map(); // connId -> { b: broker, last }
+    let opened = false;
+    const list = brokers().map(url => {
+      const b = new Broker(url, (topic, m) => onMsg(b, m), up => {
+        if (up && !opened) { opened = true; h.onOpen && h.onOpen(); }
+        if (!up && !list.some(x => x.ready)) h.onError && h.onError('network');
+      });
+      return b;
+    });
+    list.forEach(b => b.sub(base + '/h'));
+
+    function onMsg(b, m) {
+      if (!m || !m.f) return;
+      const id = m.f, d = m.d || {};
+      if (d.__join) {
+        if (!conns.has(id)) conns.set(id, { b, last: Date.now() });
+        const c = conns.get(id); c.b = b; c.last = Date.now();
+        b.pub(base + '/c/' + id, { __welcome: 1 });
+        return;
+      }
+      const c = conns.get(id);
+      if (!c) { b.pub(base + '/c/' + id, { __rejoin: 1 }); return; } // e.g. host page was reloaded
+      c.last = Date.now(); c.b = b;
+      if (d.__ping) return;
+      if (d.__bye) return drop(id);
+      h.onData(id, d);
+    }
+    function drop(id) { if (!conns.has(id)) return; conns.delete(id); h.onClose(id); }
+    const hb = setInterval(() => {
+      const now = Date.now();
+      for (const [id, c] of conns) {
+        if (now - c.last > 16000) drop(id);
+        else c.b.pub(base + '/c/' + id, { __ping: 1 });
+      }
+    }, 4000);
+    return {
+      send(id, msg) { const c = conns.get(id); if (c) c.b.pub(base + '/c/' + id, msg); },
+      kick(id) { const c = conns.get(id); if (c) c.b.pub(base + '/c/' + id, { __bye: 1 }); drop(id); },
+      destroy() { clearInterval(hb); list.forEach(b => b.close()); },
+    };
+  }
+
+  // ---------------------------------------------------------------- player
+  // h: { onOpen(), onData(msg), onClose(), onError(type) }
+  function join(game, code, h) {
+    const base = ROOT + game + '/' + code.toUpperCase();
+    const me = rid(12);
+    let b = null, open = false, wasOpen = false, dead = false, last = 0, tries = 0, joinTimer = null;
+    const all = brokers().map(url => new Broker(url, (topic, m) => onMsg(m), up => onState(url, up)));
+    all.forEach(x => x.sub(base + '/c/' + me));
+
+    function onState(url, up) {
+      const x = all.find(y => y.url === url);
+      if (up && !b) { b = x; all.forEach(y => { if (y !== b) y.close(); }); startJoin(); }
+      else if (up && x === b) startJoin();          // reconnected to the same broker
+      else if (!up && x === b && open) lost();
+    }
+    function send(d) { return !!(b && b.pub(base + '/h', { f: me, d })); }
+    function startJoin() {
+      clearTimeout(joinTimer); tries = 0;
+      const step = () => {
+        if (dead || open) return;
+        if (tries === 4 && !wasOpen) h.onError && h.onError('no-room');
+        if (tries === 4 && wasOpen) h.onError && h.onError('host-gone');
+        tries++;
+        send({ __join: 1 });
+        joinTimer = setTimeout(step, tries < 4 ? 1500 : 3000);
+      };
+      step();
+    }
+    function onMsg(m) {
+      if (dead || !m) return;
+      last = Date.now();
+      if (m.__welcome) { if (!open) { open = true; wasOpen = true; clearTimeout(joinTimer); h.onOpen && h.onOpen(); } return; }
+      if (m.__rejoin) { if (open) lost(); else startJoin(); return; }
+      if (m.__bye) { open = false; return; }
+      if (m.__ping) { send({ __ping: 1 }); return; }
+      if (open) h.onData(m);
+    }
+    function lost() {
+      if (!open) return;
+      open = false;
+      h.onClose && h.onClose();
+      if (b && b.ready) startJoin();
+    }
+    // we also ping the host ourselves, so a reloaded host page answers "__rejoin" within seconds
+    const watchdog = setInterval(() => { if (!open) return; if (Date.now() - last > 16000) lost(); else send({ __ping: 1 }); }, 3000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && !dead && b && b.ready && !open) startJoin();
+    });
+    return {
+      send(msg) { return open && send(msg); },
+      get connected() { return open; },
+      destroy() { dead = true; clearInterval(watchdog); clearTimeout(joinTimer); if (open) send({ __bye: 1 }); setTimeout(() => all.forEach(x => x.close()), 100); },
+    };
+  }
+
+  window.PartyNet = { host, join, newCode };
+})();
+
+</script>
+  <script>
+// กติกาที่ปรับได้ของ "ขุมทองหักหลัง" — แยกจากตัวเกม แก้ค่าตรงนี้ได้เลย
+const GOLD_RULES = {
+  minPlayers: 6,
+  maxPlayers: 12,
+  goal: n => (n <= 9 ? 25 : 24),          // คะแนนชนะ: 6–9 คน = 25, 10–12 คน = 24
+
+  // เวลาแต่ละช่วง (วินาที) — นับบนเครื่องหัวห้อง ไม่ใช่บนจอแต่ละคน
+  conspireSec: 90,
+  revoteConspireSec: 30,                   // เวลาเจรจาก่อนโหวตใหม่เมื่อเสมอ
+  voteSec: 30,
+  revealSec: 12,                           // เวลาดูผลโหวต/การกำจัด ก่อนไปต่ออัตโนมัติ
+  showdownSec: 45,                         // ดวลรอบสุดท้าย (เจรจา+เลือกการ์ด)
+  heistEndSec: 15,                         // เวลาดูการแจกทองก่อนเริ่มรอบใหม่
+
+  // การ์ดทอง
+  goldPerHeist: 4,
+  goldDeck: { 3: 20, 4: 16, 5: 12 },       // จำนวนการ์ดแต่ละมูลค่าในกอง (หมดแล้วสับใหม่)
+  revealGoldValues: 'end',                 // 'end' = เปิดมูลค่าตอนแจกทอง, 'start' = เปิดตั้งแต่ต้นรอบ
+
+  // ซุ่มโจมตี
+  ambushPerHeist: 1,                       // ทุกคนได้การ์ดซุ่มโจมตีกี่ใบต่อ 1 รอบปล้น
+  ambushKillsVoters: true,                 // ถ้าคนซุ่มกลายเป็นเป้า คนที่โหวตเขาถูกกำจัดทั้งหมด (คนซุ่มรอด)
+  ambushMissEliminates: true,              // ซุ่มแล้วไม่ได้เป็นเป้า = ถูกกำจัด
+
+  // การโหวต
+  killMissVoters: true,                    // โหวตไม่ตรงกับเป้า = ถูกกำจัด
+  noVote: 'eliminate',                     // ไม่โหวตภายในเวลา: 'eliminate' = ถูกกำจัด, 'safe' = รอด
+  tie: 'revote',                           // เสมอ: 'revote' = เจรจาสั้นแล้วโหวตใหม่เฉพาะคนที่เสมอ 1 ครั้ง (เสมออีก = เป้าทุกคน), 'all' = ทุกคนที่เสมอเป็นเป้า
+
+  // เมื่อจบรอบปล้น
+  noSurvivors: 'carry',                    // ไม่เหลือใครเลย: 'carry' = ทองทบไปรอบหน้า, 'discard' = ทิ้ง
+
+  // ดวลรอบสุดท้าย (เหลือ 2 คน)
+  showdownDefault: 'share',                // ไม่เลือกภายในเวลา = ถือว่าเลือกแบ่ง
+  grabTakes: 'highest',                    // คว้าหนึ่งแล้วหนี: หยิบการ์ดที่มีค่ามากสุด 1 ใบ
+  shareOdd: 'discard',                     // แบ่งกันแล้วเศษ 1 คะแนน: 'discard' ทิ้ง
+
+  // ถ้าหลายคนถึงคะแนนชนะพร้อมกัน: คะแนนมากสุดชนะ ถ้ายังเท่ากันเล่นต่ออีกรอบปล้น
+};
+
+</script>
+  <script>
+// ขุมทองหักหลัง — host-device-authoritative vote & betrayal game.
+// The host's phone runs the engine and all timers; other phones only send actions
+// and receive filtered views (votes, picks and gold values stay hidden until reveal).
+(() => {
+  const R = GOLD_RULES;
+  const CODE_LEN = 6, ROOM_TTL = 24 * 3600 * 1000;
+  const COLORS = [
+    ['red', 'แดง', '#ff4d5e'], ['blue', 'น้ำเงิน', '#3b6cff'], ['green', 'เขียว', '#2ecc71'], ['yellow', 'เหลือง', '#ffd23f'],
+    ['pink', 'ชมพู', '#ff7ac8'], ['purple', 'ม่วง', '#a66bff'], ['orange', 'ส้ม', '#ff9a3c'], ['black', 'ดำ', '#1a1a1a'],
+    ['white', 'ขาว', '#f5f5f5'], ['sky', 'ฟ้า', '#4fd2ff'], ['brown', 'น้ำตาล', '#9b6a43'], ['gray', 'เทา', '#9aa0a6'],
+  ];
+  const COL = Object.fromEntries(COLORS.map(c => [c[0], c]));
+  const PHASE = {
+    lobby: 'ห้องรอ', conspire: 'เจรจา', vote: 'โหวตลับ', reveal: 'เปิดผล', showdown: 'ดวลรอบสุดท้าย', heistEnd: 'แจกทอง', over: 'จบเกม',
+  };
+  const CARD = { share: ['🤝', 'แบ่ง'], steal: ['🗡️', 'ขโมย'], grab: ['🏃', 'คว้าหนึ่งแล้วหนี'] };
+
+  const $app = document.getElementById('app');
+  const $modal = document.getElementById('modal');
+  const qs = new URLSearchParams(location.search);
+  const TEST = qs.has('as');
+  const NS = TEST ? 'test' + qs.get('as') + '.' : '';
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const cleanName = n => String(n || '').replace(/\s+/g, ' ').trim().slice(0, 16);
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const sum = a => a.reduce((x, y) => x + y, 0);
+
+  const me = JSON.parse(localStorage.getItem(NS + 'gold.me') || 'null') || { id: rid(), name: '', color: null };
+  const saveMe = () => localStorage.setItem(NS + 'gold.me', JSON.stringify(me));
+  saveMe();
+
+  let V = null, net = null, isHost = false, code = null, status = 'idle', resumeTries = 0;
+  let backup = null; // a safe snapshot of the room kept by the next-in-line host
+  const ui = { modal: null, pick: null, sd: null, chatOpen: true, key: '' };
+
+  // ---------------------------------------------------------------- host engine
+  let S = null, tick = null;
+  const connToPlayer = new Map();
+  const P = id => S.players.find(p => p.id === id);
+  const nm = id => (P(id) || { name: '?' }).name;
+  const alive = () => S.players.filter(p => p.alive);
+  const online = () => S.players.filter(p => p.connected);
+
+  function uniqName(name, id) {
+    let n = name, i = 2;
+    while (S.players.some(p => p.id !== id && p.name === n)) n = name + ' ' + (i++);
+    return n;
+  }
+  const freeColor = (want, id) => {
+    const used = new Set(S.players.filter(p => p.id !== id).map(p => p.color));
+    if (want && COL[want] && !used.has(want)) return want;
+    const c = COLORS.find(c => !used.has(c[0])); return c ? c[0] : 'gray';
+  };
+  function addPlayer(id, name, color) {
+    name = cleanName(name) || 'ผู้เล่น';
+    const p = P(id);
+    if (p) { p.connected = true; if (S.phase === 'lobby') p.name = uniqName(name, id); return null; }
+    if (S.phase !== 'lobby') return 'เกมในห้องนี้เริ่มไปแล้ว';
+    if (S.players.length >= R.maxPlayers) return `ห้องเต็มแล้ว (${R.maxPlayers} คน)`;
+    S.players.push({ id, name: uniqName(name, id), color: freeColor(color, id), connected: true, ready: false, score: 0, alive: true, ambush: 0,
+      st: { survived: 0, out: 0, ambushHits: 0, wins: 0, gold: 0 } });
+    return null;
+  }
+  function log(text) { S.log.push(text); if (S.log.length > 80) S.log.shift(); }
+  function sys(text) { S.chat.push({ sys: true, text, t: Date.now() }); if (S.chat.length > 80) S.chat.shift(); }
+
+  function draw(n) {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      if (!S.deck.length) S.deck = shuffle(Object.entries(R.goldDeck).flatMap(([v, k]) => Array(k).fill(+v)));
+      out.push(S.deck.pop());
+    }
+    return out;
+  }
+  const setTimer = sec => { S.deadline = Date.now() + sec * 1000; };
+
+  function startGame(by) {
+    const on = online();
+    if (on.length < R.minPlayers) return tell(by, `ต้องมีผู้เล่นออนไลน์อย่างน้อย ${R.minPlayers} คน`);
+    if (on.some(p => !p.ready && p.id !== S.hostId)) return tell(by, 'รอให้ทุกคนกดพร้อมก่อน');
+    S.players = on; // roster locks here
+    S.players.forEach(p => { p.score = 0; p.st = { survived: 0, out: 0, ambushHits: 0, wins: 0, gold: 0 }; });
+    S.goal = R.goal(S.players.length);
+    S.deck = []; S.carry = []; S.heistN = 0; S.log = []; S.winner = null;
+    sys(`🚀 เริ่มเกม! ผู้เล่น ${S.players.length} คน ใครได้ทองถึง ${S.goal} คะแนนก่อนชนะ`);
+    startHeist();
+  }
+  function startHeist() {
+    S.heistN++;
+    S.players.forEach(p => { p.alive = true; p.ambush = R.ambushPerHeist; });
+    S.heist = { n: S.heistN, cycle: 0, pot: draw(R.goldPerHeist).concat(S.carry), history: [] };
+    S.carry = [];
+    sys(`💰 รอบปล้นที่ ${S.heistN}: มีทอง ${S.heist.pot.length} ใบกลางโต๊ะ`);
+    startConspire(R.conspireSec, null);
+  }
+  function startConspire(sec, cand) {
+    S.heist.cycle++;
+    S.phase = 'conspire'; S.cand = cand; S.votes = {}; S.readyVote = {};
+    setTimer(sec);
+  }
+  function startVote() {
+    S.phase = 'vote'; S.votes = {};
+    setTimer(R.voteSec);
+  }
+  function validVote(pid, t) {
+    const p = P(pid);
+    if (!p || !p.alive) return false;
+    if (t === 'ambush') return p.ambush > 0;
+    const q = P(t);
+    if (!q || !q.alive || t === pid) return false;
+    if (S.cand && !S.cand.includes(t)) return false;
+    return true;
+  }
+
+  function resolveVotes() {
+    const h = S.heist, votes = S.votes;
+    const living = alive().map(p => p.id);
+    const counts = {};
+    living.forEach(id => { const t = votes[id]; if (t && t !== 'ambush') counts[t] = (counts[t] || 0) + 1; });
+    const max = Math.max(0, ...Object.values(counts));
+    const tops = Object.keys(counts).filter(id => counts[id] === max);
+    const rv = { cycle: h.cycle, votes: { ...votes }, counts, targets: [], tie: tops.length > 1, revote: false, out: [], sprung: [] };
+    if (tops.length > 1 && R.tie === 'revote' && !S.cand) {
+      rv.revote = true; rv.candidates = tops;
+      S.reveal = rv; S.phase = 'reveal'; setTimer(R.revealSec);
+      sys(`⚖️ คะแนนเสมอ ${tops.map(nm).join(', ')} เจรจาสั้น ๆ แล้วโหวตใหม่เฉพาะคนที่เสมอ`);
+      return;
+    }
+    const T = new Set(tops);
+    rv.targets = tops;
+    const out = new Map();
+    const kill = (id, why) => { if (!out.has(id)) out.set(id, why); };
+    const sprung = living.filter(id => votes[id] === 'ambush' && T.has(id));
+    rv.sprung = sprung;
+    // spend ambush cards that were played
+    living.forEach(id => { if (votes[id] === 'ambush') P(id).ambush--; });
+    sprung.forEach(a => {
+      if (R.ambushKillsVoters) living.forEach(v => { if (votes[v] === a) { kill(v, `ถูก ${nm(a)} ซุ่มโจมตี`); P(a).st.ambushHits++; } });
+    });
+    tops.forEach(t => { if (!sprung.includes(t)) kill(t, 'โดนโหวตมากที่สุด (เป้า)'); });
+    living.forEach(id => {
+      const v = votes[id];
+      if (T.has(id) && sprung.includes(id)) return; // the ambusher who sprung survives
+      if (v == null) { if (R.noVote === 'eliminate') kill(id, 'ไม่ได้โหวตภายในเวลา'); return; }
+      if (v === 'ambush') { if (!T.has(id) && R.ambushMissEliminates) kill(id, 'ซุ่มโจมตีแต่ไม่ได้เป็นเป้า'); return; }
+      if (!T.has(v) && R.killMissVoters) kill(id, 'โหวตไม่ตรงกับเป้า');
+    });
+    out.forEach((why, id) => { const p = P(id); p.alive = false; p.st.out++; rv.out.push({ id, why }); });
+    rv.left = alive().map(p => p.id);
+    h.history.push({ cycle: h.cycle, targets: tops, out: rv.out.map(o => o.id) });
+    S.reveal = rv; S.phase = 'reveal'; setTimer(R.revealSec);
+    sys(`🎯 เป้า: ${tops.length ? tops.map(nm).join(', ') : 'ไม่มี'}${sprung.length ? ` · 🪤 ${sprung.map(nm).join(', ')} ซุ่มโจมตีสำเร็จ!` : ''} · ถูกกำจัด ${rv.out.length} คน · เหลือ ${rv.left.length} คน`);
+  }
+
+  function afterReveal() {
+    const rv = S.reveal;
+    if (rv.revote) return startConspire(R.revoteConspireSec, rv.candidates);
+    const left = alive();
+    if (left.length >= 3) return startConspire(R.conspireSec, null);
+    if (left.length === 2) {
+      S.phase = 'showdown'; S.sd = { pair: left.map(p => p.id), picks: {} }; setTimer(R.showdownSec);
+      sys(`⚔️ เหลือ ${left.map(p => p.name).join(' กับ ')} ดวลรอบสุดท้าย!`);
+      return;
+    }
+    if (left.length === 1) return endHeist([{ id: left[0].id, cards: S.heist.pot.slice(), how: 'รอดคนเดียว ได้ทองทั้งหมด' }], 'solo');
+    return endHeist([], 'none');
+  }
+
+  function resolveShowdown() {
+    const [a, b] = S.sd.pair;
+    const pa = S.sd.picks[a] || R.showdownDefault, pb = S.sd.picks[b] || R.showdownDefault;
+    S.sd.final = { [a]: pa, [b]: pb };
+    let pot = S.heist.pot.slice().sort((x, y) => y - x);
+    const dist = { [a]: { id: a, cards: [], pts: 0 }, [b]: { id: b, cards: [], pts: 0 } };
+    const grab = id => { const c = pot.shift(); if (c != null) dist[id].cards.push(c); };
+    const rest = id => { dist[id].cards.push(...pot); pot = []; };
+    let how;
+    if (pa === 'grab' && pb === 'grab') {
+      shuffle([a, b]).forEach(grab); how = 'คว้าทั้งคู่: คนละ 1 ใบ ที่เหลือหายไป'; pot = [];
+    } else if (pa === 'grab' || pb === 'grab') {
+      const g = pa === 'grab' ? a : b, o = g === a ? b : a;
+      grab(g); rest(o); how = `${nm(g)} คว้า 1 ใบแล้วหนี ${nm(o)} ได้ที่เหลือ`;
+    } else if (pa === 'share' && pb === 'share') {
+      const total = sum(pot), half = Math.floor(total / 2);
+      dist[a].pts = half; dist[b].pts = half; pot = [];
+      how = `แบ่งเท่ากัน คนละ ${half} คะแนน${total % 2 ? ' (เศษ 1 ทิ้ง)' : ''}`;
+    } else if (pa === 'steal' && pb === 'steal') {
+      pot = []; how = 'ขโมยทั้งคู่ ไม่มีใครได้ทอง';
+    } else {
+      const s = pa === 'steal' ? a : b; rest(s); how = `${nm(s)} ขโมยไปทั้งหมด`;
+    }
+    endHeist(Object.values(dist).map(d => ({ id: d.id, cards: d.cards, pts: d.pts, how })), 'showdown', { picks: S.sd.final });
+  }
+
+  function endHeist(dist, kind, extra) {
+    const h = S.heist;
+    dist.forEach(d => {
+      const p = P(d.id);
+      const pts = (d.pts || 0) + sum(d.cards);
+      d.total = pts; p.score += pts; p.st.gold += pts; if (pts > 0) p.st.wins++;
+    });
+    S.players.filter(p => p.alive).forEach(p => p.st.survived++);
+    if (kind === 'none' && R.noSurvivors === 'carry') S.carry = h.pot.slice();
+    S.end = Object.assign({ kind, pot: h.pot.slice(), dist, carried: kind === 'none' && R.noSurvivors === 'carry' }, extra || {});
+    sys(kind === 'none' ? `☠️ ไม่มีใครรอด ทอง${S.end.carried ? 'ทบไปรอบหน้า' : 'หายไป'}` : `💰 ${dist.filter(d => d.total).map(d => `${nm(d.id)} +${d.total}`).join(', ') || 'ไม่มีใครได้ทอง'}`);
+    // win check: highest score at or above the goal; a tie at the top plays another heist
+    const best = Math.max(...S.players.map(p => p.score));
+    const leaders = S.players.filter(p => p.score === best);
+    if (best >= S.goal && leaders.length === 1) { S.winner = leaders[0].id; S.phase = 'over'; S.deadline = 0; sys(`🏆 ${nm(S.winner)} ชนะด้วยทอง ${best} คะแนน!`); return; }
+    if (best >= S.goal) { S.end.tieAtGoal = true; sys('🤝 คะแนนสูงสุดเท่ากัน เล่นต่ออีกรอบปล้นเพื่อตัดสิน'); }
+    S.phase = 'heistEnd'; setTimer(R.heistEndSec);
+  }
+
+  function onTimeout() {
+    if (!S || !S.deadline || Date.now() < S.deadline) return;
+    S.deadline = 0;
+    if (S.phase === 'conspire') startVote();
+    else if (S.phase === 'vote') resolveVotes();
+    else if (S.phase === 'reveal') afterReveal();
+    else if (S.phase === 'showdown') resolveShowdown();
+    else if (S.phase === 'heistEnd') startHeist();
+    else return;
+    broadcast();
+  }
+  function checkAllVoted() {
+    if (S.phase === 'vote' && alive().every(p => S.votes[p.id] != null)) resolveVotes();
+    if (S.phase === 'conspire' && alive().every(p => S.readyVote[p.id])) startVote();
+    if (S.phase === 'showdown' && S.sd.pair.every(id => S.sd.picks[id])) resolveShowdown();
+  }
+
+  function view(id) {
+    const p = P(id);
+    const goldShown = R.revealGoldValues === 'start' || ['heistEnd', 'over'].includes(S.phase);
+    const v = {
+      code: S.code, phase: S.phase, me: id, hostId: S.hostId, goal: S.goal || R.goal(Math.max(R.minPlayers, S.players.length)),
+      left: S.deadline ? Math.max(0, S.deadline - Date.now()) : 0, heistN: S.heistN || 0, winner: S.winner || null,
+      players: S.players.map(q => ({ id: q.id, name: q.name, color: q.color, connected: q.connected, ready: q.ready, score: q.score, alive: q.alive, ambush: q.ambush,
+        st: S.phase === 'over' ? q.st : null })),
+      chat: S.chat.slice(-50), carry: (S.carry || []).length,
+    };
+    const h = S.heist;
+    if (h && S.phase !== 'lobby') {
+      v.heist = { n: h.n, cycle: h.cycle, potCount: h.pot.length, pot: goldShown ? h.pot : null, history: h.history };
+      v.cand = S.cand || null;
+      if (S.phase === 'conspire') v.readyVote = Object.keys(S.readyVote);
+      if (S.phase === 'vote') v.vote = { voted: Object.keys(S.votes), mine: S.votes[id] || null };
+      if (S.phase === 'reveal') v.reveal = S.reveal;
+      if (S.phase === 'showdown') v.sd = { pair: S.sd.pair, picked: Object.keys(S.sd.picks), mine: S.sd.picks[id] || null };
+      if (S.phase === 'heistEnd' || S.phase === 'over') v.end = S.end;
+    }
+    return v;
+  }
+
+  function save() {
+    S.t = Date.now();
+    localStorage.setItem(NS + 'gold.host.' + S.code, JSON.stringify(S));
+    localStorage.setItem(NS + 'gold.session', JSON.stringify({ code: S.code, host: true, t: S.t }));
+  }
+  // the next player in line keeps a copy without any secrets, so the room survives if the host's phone dies
+  function successor() { return S.players.find(p => p.id !== S.hostId && p.connected); }
+  function safeSnapshot() {
+    if (S.phase === 'vote' || S.phase === 'showdown') return null;
+    const c = JSON.parse(JSON.stringify(S));
+    if (c.heist) c.heist.pot = c.heist.pot.map(() => 0); // values redrawn by the new host
+    c.deck = []; c.votes = {};
+    return c;
+  }
+  function broadcast() {
+    if (!S) return;
+    for (const [connId, pid] of connToPlayer) net.send(connId, { t: 'state', v: view(pid) });
+    const s = successor(), snap = s && safeSnapshot();
+    if (snap) for (const [connId, pid] of connToPlayer) if (pid === s.id) net.send(connId, { t: 'backup', S: snap });
+    save();
+    receive(view(me.id));
+  }
+  function tell(pid, text) {
+    if (pid === me.id) return toast(text);
+    for (const [connId, p] of connToPlayer) if (p === pid) net.send(connId, { t: 'toast', text });
+  }
+
+  function handle(pid, a) {
+    const isH = pid === S.hostId;
+    const p = P(pid);
+    if (!p) return;
+    switch (a.t) {
+      case 'color':
+        if (S.phase === 'lobby' && COL[a.v]) {
+          if (S.players.some(q => q.id !== pid && q.color === a.v)) return tell(pid, 'สีนี้มีคนเลือกแล้ว');
+          p.color = a.v;
+        }
+        break;
+      case 'ready':
+        if (S.phase === 'lobby') p.ready = !!a.v;
+        break;
+      case 'start':
+        if (isH && S.phase === 'lobby') startGame(pid);
+        break;
+      case 'chat': {
+        const text = String(a.text || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+        if (!text) break;
+        if (S.phase !== 'lobby' && S.phase !== 'over' && !p.alive) return tell(pid, 'คุณถูกกำจัดแล้ว ดูต่อได้แต่พิมพ์แชทไม่ได้จนจบรอบปล้นนี้');
+        S.chat.push({ id: pid, text, t: Date.now() }); if (S.chat.length > 80) S.chat.shift();
+        break;
+      }
+      case 'readyVote':
+        if (S.phase === 'conspire' && p.alive) { S.readyVote[pid] = true; checkAllVoted(); }
+        break;
+      case 'vote':
+        if (S.phase !== 'vote') return tell(pid, 'หมดเวลาโหวตแล้ว');
+        if (S.votes[pid] != null) return tell(pid, 'คุณโหวตไปแล้ว');
+        if (!validVote(pid, a.target)) return tell(pid, 'โหวตนี้ใช้ไม่ได้');
+        S.votes[pid] = a.target;
+        checkAllVoted();
+        break;
+      case 'pick':
+        if (S.phase === 'showdown' && S.sd.pair.includes(pid) && !S.sd.picks[pid] && CARD[a.v]) { S.sd.picks[pid] = a.v; checkAllVoted(); }
+        break;
+      case 'again':
+        if (isH && S.phase === 'over') { S.phase = 'lobby'; S.heist = null; S.deadline = 0; S.players.forEach(q => { q.ready = false; q.score = 0; q.alive = true; }); }
+        break;
+      case 'kick':
+        if (isH && a.target !== S.hostId && S.phase === 'lobby') {
+          for (const [connId, q] of [...connToPlayer]) if (q === a.target) { net.send(connId, { t: 'kicked' }); connToPlayer.delete(connId); setTimeout(() => net.kick(connId), 400); }
+          S.players = S.players.filter(q => q.id !== a.target);
+        }
+        break;
+      case 'leave':
+        if (S.phase === 'lobby') S.players = S.players.filter(q => q.id !== pid);
+        else p.connected = false;
+        break;
+      default: return;
+    }
+    broadcast();
+  }
+
+  function startHost(existing) {
+    isHost = true;
+    if (existing) {
+      S = existing;
+      S.players.forEach(p => p.connected = p.id === me.id);
+    } else {
+      S = { code: (TEST && qs.get('hostcode')) || PartyNet.newCode(CODE_LEN), phase: 'lobby', hostId: me.id, players: [], chat: [], log: [], deck: [], carry: [], heistN: 0, deadline: 0, t: Date.now() };
+      addPlayer(me.id, me.name, me.color);
+    }
+    code = S.code;
+    save();
+    status = 'connecting';
+    net = PartyNet.host('gold', code, {
+      onOpen() { status = 'open'; broadcast(); },
+      onData(connId, m) {
+        if (!m || !S) return;
+        if (m.t === 'hello' && m.id) {
+          for (const [c, p] of [...connToPlayer]) if (p === m.id && c !== connId) { connToPlayer.delete(c); net.kick(c); }
+          const why = addPlayer(m.id, m.name, m.color);
+          if (why) { net.send(connId, { t: 'reject', text: why }); setTimeout(() => net.kick(connId), 400); return; }
+          connToPlayer.set(connId, m.id);
+          broadcast();
+        } else if (m.t === 'act' && connToPlayer.has(connId)) handle(connToPlayer.get(connId), m.a || {});
+      },
+      onClose(connId) {
+        if (!S) return;
+        const pid = connToPlayer.get(connId);
+        connToPlayer.delete(connId);
+        if (pid && ![...connToPlayer.values()].includes(pid)) { const p = P(pid); if (p) p.connected = false; broadcast(); }
+      },
+      onError(t) {
+        if (t === 'network' || t === 'server-error' || t === 'socket-error') toast('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กำลังลองใหม่…');
+      },
+    });
+    clearInterval(tick);
+    tick = setInterval(onTimeout, 300);
+    receive(view(me.id));
+  }
+
+  // hand the room to another phone (host pressed leave, or the host's phone vanished)
+  function handOver() {
+    const s = successor();
+    if (!s) return false;
+    const snap = JSON.parse(JSON.stringify(S));
+    for (const [connId, pid] of connToPlayer) if (pid === s.id) net.send(connId, { t: 'takeover', S: snap });
+    return true;
+  }
+  function becomeHost(snap, fromCrash) {
+    if (net) net.destroy(); net = null;
+    snap.hostId = me.id;
+    snap.players.forEach(p => { if (p.id === me.id) p.ready = true; });
+    if (fromCrash && snap.heist) {
+      // gold values were never sent to us: draw fresh ones; restart the current step's timer
+      snap.deck = []; S = snap; snap.heist.pot = draw(snap.heist.pot.length);
+      if (snap.deadline) snap.deadline = Date.now() + 20000;
+      snap.chat.push({ sys: true, text: '📡 หัวห้องเดิมหลุด ห้องย้ายมาอยู่ที่เครื่องนี้ เล่นต่อได้เลย', t: Date.now() });
+    } else snap.chat.push({ sys: true, text: '👑 หัวห้องออกไป ระบบโอนสิทธิ์หัวห้องให้ ' + (snap.players.find(p => p.id === me.id) || {}).name, t: Date.now() });
+    startHost(snap);
+    toast('👑 คุณเป็นหัวห้องแล้ว');
+  }
+
+  // ---------------------------------------------------------------- player side
+  function act(a) {
+    if (isHost) return handle(me.id, a);
+    if (!net || !net.send({ t: 'act', a })) toast('ยังไม่ได้เชื่อมต่อ ลองอีกครั้งนะ');
+  }
+  function startJoin(c, resuming) {
+    isHost = false;
+    code = c.toUpperCase();
+    status = 'connecting';
+    localStorage.setItem(NS + 'gold.session', JSON.stringify({ code, host: false, t: Date.now() }));
+    render();
+    net = PartyNet.join('gold', code, {
+      onOpen() { status = 'open'; resumeTries = 0; net.send({ t: 'hello', id: me.id, name: me.name, color: me.color }); render(); },
+      onData(m) {
+        if (m.t === 'state') { receive(m.v); localStorage.setItem(NS + 'gold.session', JSON.stringify({ code, host: false, t: Date.now() })); }
+        else if (m.t === 'backup') backup = m.S;
+        else if (m.t === 'takeover') becomeHost(m.S, false);
+        else if (m.t === 'toast') toast(m.text);
+        else if (m.t === 'reject') { leave(true); toast(m.text); }
+        else if (m.t === 'kicked') { leave(true); toast('คุณถูกเชิญออกจากห้อง'); }
+      },
+      onClose() { status = 'lost'; render(); },
+      onError(t) {
+        if (t === 'no-room') {
+          if (resuming && resumeTries++ < 15) { net.destroy(); setTimeout(() => startJoin(code, true), 3000); return; }
+          net.destroy(); net = null; V = null; status = 'idle';
+          localStorage.removeItem(NS + 'gold.session');
+          toast(`ไม่พบห้อง ${code} ลองเช็กรหัสอีกครั้ง`);
+          render();
+        } else if (t === 'host-gone') {
+          status = 'lost';
+          if (backup && backup.code === code) return becomeHost(backup, true);
+          render();
+        }
+      },
+    });
+  }
+
+  function leave(silent) {
+    if (!silent && isHost) {
+      const s = S && successor();
+      if (!confirm(s ? `ออกจากห้อง? สิทธิ์หัวห้องจะโอนให้ ${s.name} และเกมเล่นต่อได้` : 'ออกจากห้อง? ห้องจะถูกปิด')) return;
+      if (s) { if (S.phase === 'lobby') S.players = S.players.filter(p => p.id !== me.id); else P(me.id).connected = false; handOver(); }
+    }
+    if (!silent && !isHost && V && V.phase !== 'lobby' && V.phase !== 'over' && !confirm('ออกจากเกม? กลับเข้าห้องเดิมจากเครื่องนี้ได้')) return;
+    if (!isHost && net && !silent) net.send({ t: 'act', a: { t: 'leave' } });
+    const n = net; setTimeout(() => { if (n) n.destroy(); }, 600); net = null;
+    clearInterval(tick);
+    if (isHost && S) localStorage.removeItem(NS + 'gold.host.' + S.code);
+    localStorage.removeItem(NS + 'gold.session');
+    V = null; S = null; isHost = false; status = 'idle'; backup = null;
+    history.replaceState(null, '', location.pathname + keepParams());
+    render();
+  }
+
+  function keepParams() { const p = new URLSearchParams(location.search); p.delete('room'); const s = p.toString(); return s ? '?' + s : ''; }
+  function inviteLink() {
+    const p = new URLSearchParams(location.search);
+    ['as', 'autoname', 'hostcode', 'debug'].forEach(k => p.delete(k));
+    p.set('room', code);
+    return location.origin + location.pathname + '?' + p.toString();
+  }
+
+  function receive(v) {
+    v._at = Date.now();
+    const key = v.phase + ':' + (v.heist ? v.heist.n + '.' + v.heist.cycle : '');
+    if (key !== ui.key) { ui.key = key; ui.pick = null; ui.sd = null; }
+    const mine = v.players.find(p => p.id === v.me);
+    if (mine && mine.color !== me.color) { me.color = mine.color; saveMe(); }
+    V = v;
+    if (v.phase !== 'lobby') keepAwake();
+    render();
+  }
+
+  let wake = null;
+  async function keepAwake() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } } catch (e) {} }
+
+  // ---------------------------------------------------------------- rendering
+  let toastTimer;
+  function toast(text) {
+    let el = document.querySelector('.toast');
+    if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); }
+    el.textContent = text; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.remove(), 3200);
+  }
+  const pl = id => V && V.players.find(x => x.id === id);
+  const name = id => (pl(id) || { name: '?' }).name;
+  const colorOf = id => COL[(pl(id) || {}).color] || COLORS[11];
+  const chip = id => `<span class="gchip" style="--c:${colorOf(id)[2]}"></span>${esc(name(id))}`;
+  const amHost = () => V && V.me === V.hostId;
+  const myP = () => pl(V.me) || {};
+  const leftNow = () => !V ? 0 : Math.max(0, V.left - (Date.now() - V._at));
+  const fmt = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  function topbar() { return `<div class="topbar"><a href="index.html${keepParams()}">← หน้าแรก</a><a href="#" data-act="rules">📖 วิธีเล่น</a></div>`; }
+  function connBanner() {
+    if (status === 'lost') return `<div class="banner">📡 หลุดการเชื่อมต่อ กำลังต่อใหม่… ถ้าหัวห้องหลุดนาน ระบบจะย้ายห้องไปเครื่องอื่นให้เอง</div>`;
+    return '';
+  }
+
+  let lastHtml = '';
+  function setApp(html) {
+    if (html === lastHtml) return;
+    const focused = document.activeElement && document.activeElement.id;
+    const msg = document.getElementById('msg'), draft = msg ? msg.value : null;
+    const box = document.getElementById('chatlog'), atBottom = !box || box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+    $app.innerHTML = html; lastHtml = html;
+    const m2 = document.getElementById('msg'); if (m2 && draft != null) { m2.value = draft; if (focused === 'msg') m2.focus(); }
+    const b2 = document.getElementById('chatlog'); if (b2 && atBottom) b2.scrollTop = b2.scrollHeight;
+  }
+
+  function render() {
+    if (!V && status === 'idle') { lastHtml = ''; return renderEntry(); }
+    if (!V) {
+      setApp(topbar() + `<div class="panel center stack"><div style="font-size:3rem">📡</div><h2>กำลังเชื่อมต่อห้อง ${esc(code || '')}…</h2>
+        <button class="ghost" data-act="leave">ยกเลิก</button></div>` + connBanner());
+      return renderModal();
+    }
+    if (V.phase === 'lobby') renderLobby(); else renderGame();
+    renderModal();
+  }
+
+  function colorPicker(sel, taken) {
+    return `<div class="gcolors">${COLORS.map(([k, label, hex]) => `<button class="gcol ${sel === k ? 'on' : ''}" style="--c:${hex}" data-act="color" data-v="${k}" ${taken && taken.has(k) ? 'disabled' : ''} title="${label}"><span>${label}</span></button>`).join('')}</div>`;
+  }
+
+  function renderEntry() {
+    const room = (qs.get('room') || '').toUpperCase();
+    $app.innerHTML = topbar() + `
+      <div class="hub-head"><div class="logo">💰</div><h1>ขุมทองหักหลัง</h1>
+      <p class="muted">แก๊งนักขุดทองแบ่งสมบัติ… แต่จะรอดไปถึงตอนแบ่งได้กี่คน?</p></div>
+      <div class="panel stack">
+        <label class="muted small" for="name">ชื่อของคุณ</label>
+        <input type="text" id="name" maxlength="16" placeholder="เช่น ต้น, มิว, แบงค์" value="${esc(me.name)}" autocomplete="nickname">
+        <div class="muted small">สีประจำตัว (ถ้าซ้ำกับคนในห้อง ระบบจะให้สีที่ว่างแทน เปลี่ยนได้ในห้องรอ)</div>
+        ${colorPicker(me.color, null)}
+        ${room ? `
+          <button data-act="join">🚪 เข้าห้อง ${esc(room)}</button>
+          <button class="ghost" data-act="forget-room">สร้างห้องของตัวเองแทน</button>` : `
+          <button data-act="create">✨ สร้างห้องใหม่</button>
+          <div class="center muted small">หรือเข้าห้องเพื่อน</div>
+          <div class="row"><input type="text" id="code" class="code" maxlength="${CODE_LEN}" placeholder="รหัส 6 ตัว" autocomplete="off"></div>
+          <button class="secondary" data-act="join">🚪 เข้าร่วมห้อง</button>`}
+        <button class="ghost" data-act="rules">📖 วิธีเล่น</button>
+      </div>
+      <p class="muted small center">ทุกคนเล่นผ่านมือถือหรือคอมของตัวเอง · ${R.minPlayers}–${R.maxPlayers} คน</p>`;
+  }
+
+  function playerRows(opts) {
+    opts = opts || {};
+    const list = opts.sort ? [...V.players].sort((a, b) => b.score - a.score) : V.players;
+    const canKick = amHost() && V.phase === 'lobby';
+    return `<ul class="players">${list.map(p => `
+      <li class="${p.connected ? '' : 'off'} ${V.phase !== 'lobby' && !p.alive ? 'dead' : ''}">
+        <span class="gchip big" style="--c:${(COL[p.color] || COLORS[11])[2]}"></span>
+        <span class="name">${esc(p.name)} ${p.id === V.hostId ? '<span class="badge">หัวห้อง</span>' : ''} ${p.id === V.me ? '<span class="badge me">คุณ</span>' : ''}
+          ${!p.connected ? '<span class="muted small">ออฟไลน์</span>' : ''}
+          ${V.phase === 'lobby' ? (p.ready || p.id === V.hostId ? ' ✅ พร้อม' : ' <span class="muted small">⏳ ยังไม่พร้อม</span>') : !p.alive && !['heistEnd', 'over'].includes(V.phase) ? ' <span class="gdead">☠️ ถูกกำจัด</span>' : ''}
+          ${opts.mark && opts.mark[p.id] ? opts.mark[p.id] : ''}</span>
+        ${V.phase !== 'lobby' ? `<span class="muted small" title="การ์ดซุ่มโจมตี">${p.ambush > 0 && !['over'].includes(V.phase) ? '🪤' : ''}</span><span class="score">💰${p.score}</span>` : ''}
+        ${canKick && p.id !== V.hostId ? `<button class="small secondary" data-act="kick" data-id="${p.id}">✕</button>` : ''}
+      </li>`).join('')}</ul>`;
+  }
+
+  function chatPanel() {
+    const canChat = V.phase === 'lobby' || V.phase === 'over' || myP().alive;
+    return `<div class="panel"><h3>💬 แชทเจรจา</h3>
+      <div class="gchat" id="chatlog">${V.chat.map(c => c.sys ? `<div class="sys">${esc(c.text)}</div>` : `<div><b style="color:${colorOf(c.id)[2] === '#1a1a1a' ? '#bbb' : colorOf(c.id)[2]}">${esc(name(c.id))}</b> ${esc(c.text)}</div>`).join('')}</div>
+      ${canChat ? `<div class="row" style="margin-top:8px"><input type="text" id="msg" maxlength="160" placeholder="พิมพ์ข้อความ… (ทุกคนเห็น)" autocomplete="off"><button class="small" style="flex:none" data-act="send">ส่ง</button></div>`
+        : '<div class="muted small" style="margin-top:6px">☠️ คุณถูกกำจัดในรอบปล้นนี้ ดูต่อได้แต่พิมพ์ไม่ได้</div>'}</div>`;
+  }
+
+  function renderLobby() {
+    const host = amHost(), on = V.players.filter(p => p.connected);
+    const allReady = on.every(p => p.ready || p.id === V.hostId);
+    const mine = myP();
+    const taken = new Set(V.players.filter(p => p.id !== V.me).map(p => p.color));
+    setApp(topbar() + connBanner() + `
+      <div class="panel center">
+        <div class="muted small">รหัสห้อง</div>
+        <div class="roomcode" style="letter-spacing:.15em">${esc(V.code)}</div>
+        <div class="qr" id="qr"></div>
+        <div class="muted small">เข้าห้องได้เฉพาะคนที่มีรหัสหรือลิงก์นี้</div>
+        <div class="row" style="margin-top:10px"><button class="secondary" data-act="share">📲 ชวนเพื่อน</button><button class="ghost" data-act="copy">📋 คัดลอกลิงก์</button></div>
+      </div>
+      <div class="panel"><h3>ผู้เล่น (${V.players.length}/${R.maxPlayers} คน)</h3>${playerRows()}</div>
+      <div class="panel stack">
+        <div><b>🎨 สีของคุณ</b></div>${colorPicker(mine.color, taken)}
+        ${host ? `
+          <button class="good" data-act="start" ${on.length < R.minPlayers || !allReady ? 'disabled' : ''}>🚀 เริ่มเกม</button>
+          <div class="center muted small">${on.length < R.minPlayers ? `ต้องมีอย่างน้อย ${R.minPlayers} คน (ตอนนี้ ${on.length} คน)` : !allReady ? 'รอให้ทุกคนกดพร้อม' : 'ทุกคนพร้อมแล้ว!'} · 🎯 ทองถึง ${R.goal(Math.max(R.minPlayers, on.length))} คะแนนชนะ</div>`
+        : `<button class="${mine.ready ? 'secondary' : 'good'}" data-act="ready" data-v="${mine.ready ? '' : '1'}">${mine.ready ? '✋ ยกเลิกพร้อม' : '✅ พร้อมแล้ว'}</button>
+          <div class="center muted small">ทุกคนพร้อมแล้วหัวห้องกดเริ่มเกม</div>`}
+      </div>
+      ${chatPanel()}
+      <button class="ghost" data-act="leave">ออกจากห้อง</button>`);
+    drawQR();
+  }
+  function drawQR() {
+    const el = document.getElementById('qr');
+    if (!el || typeof qrcode === 'undefined') return;
+    try { const q = qrcode(0, 'M'); q.addData(inviteLink()); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } catch (e) {}
+  }
+
+  function goldRow() {
+    const h = V.heist;
+    if (!h) return '';
+    const cards = h.pot ? h.pot.map(v => `<div class="gcard">${v}</div>`) : Array(h.potCount).fill('<div class="gcard back">?</div>');
+    return `<div class="gpot">${cards.join('')}</div>`;
+  }
+  function header() {
+    const h = V.heist;
+    const n = V.players.filter(p => p.alive).length;
+    return `<div class="panel center gtable">
+      <div class="row" style="justify-content:space-between"><span class="gphase">${PHASE[V.phase]}</span><span class="timer gt" id="timer">${V.left ? fmt(leftNow()) : ''}</span></div>
+      <div class="muted small">รอบปล้นที่ ${h ? h.n : '-'} · ยกที่ ${h ? h.cycle : '-'} · เหลือรอด ${n} คน · 🎯 ${V.goal} คะแนนชนะ</div>
+      ${goldRow()}
+      <div class="muted small">ทองกลางโต๊ะ ${h ? h.potCount : 0} ใบ ${h && !h.pot ? '(มูลค่าเปิดตอนแจกทอง)' : ''}</div></div>`;
+  }
+
+  function voteCards() {
+    const mine = myP(), v = V.vote;
+    const choices = V.players.filter(p => p.alive && p.id !== V.me && (!V.cand || V.cand.includes(p.id)));
+    if (!mine.alive) return '<div class="panel center muted">☠️ คุณถูกกำจัดแล้ว รอดูผลโหวต</div>';
+    if (v.mine) return `<div class="panel center stack"><div>🔒 คุณส่งโหวตแล้ว: <b>${v.mine === 'ambush' ? '🪤 ซุ่มโจมตี' : chip(v.mine)}</b></div><div class="muted">⏳ รอคนอื่นโหวต… (${v.voted.length}/${V.players.filter(p => p.alive).length})</div></div>`;
+    return `<div class="panel stack"><h3>🗳️ เลือกคนที่จะโหวต${V.cand ? ' (โหวตใหม่เฉพาะคนที่เสมอ)' : ''}</h3>
+      <div class="gvote">${choices.map(p => `<button class="gvc ${ui.pick === p.id ? 'on' : ''}" style="--c:${COL[p.color][2]}" data-act="pick" data-v="${p.id}"><span class="gchip big" style="--c:${COL[p.color][2]}"></span>${esc(p.name)}</button>`).join('')}
+        ${mine.ambush > 0 ? `<button class="gvc amb ${ui.pick === 'ambush' ? 'on' : ''}" data-act="pick" data-v="ambush">🪤 ซุ่มโจมตี<br><span class="small">(เหลือ ${mine.ambush} ใบ)</span></button>` : ''}</div>
+      <button class="good" data-act="confirmVote" ${ui.pick ? '' : 'disabled'}>✅ ยืนยันโหวต</button>
+      <div class="center muted small">เปลี่ยนตัวเลือกได้จนกว่าจะกดยืนยัน · ส่งแล้ว ${v.voted.length}/${V.players.filter(p => p.alive).length} คน · ไม่โหวตภายในเวลา = ${R.noVote === 'eliminate' ? 'ถูกกำจัด' : 'รอด'}</div></div>`;
+  }
+
+  function revealPanel() {
+    const rv = V.reveal;
+    const voters = V.players.filter(p => p.id in rv.votes || rv.out.some(o => o.id === p.id) || (rv.left || []).includes(p.id));
+    const voteList = voters.map(p => `<div>${chip(p.id)} → ${rv.votes[p.id] == null ? '<span class="muted">ไม่ได้โหวต</span>' : rv.votes[p.id] === 'ambush' ? '🪤 ซุ่มโจมตี' : chip(rv.votes[p.id])}</div>`).join('');
+    const counts = Object.entries(rv.counts).sort((a, b) => b[1] - a[1]).map(([id, n]) => `<div>${chip(id)} <b>${n}</b> โหวต</div>`).join('') || '<div class="muted">ไม่มีใครถูกโหวต</div>';
+    let hero;
+    if (rv.revote) hero = `<div class="result-hero" style="background:#3a2a10"><div class="big">⚖️</div><h2>คะแนนเสมอ!</h2><div>${rv.candidates.map(chip).join(' · ')}</div><div class="small">เจรจาสั้น ๆ แล้วโหวตใหม่เฉพาะคนที่เสมอ</div></div>`;
+    else hero = `<div class="result-hero spy"><div class="big">${rv.sprung.length ? '🪤' : '🎯'}</div>
+      <h2>เป้า: ${rv.targets.length ? rv.targets.map(chip).join(' · ') : 'ไม่มี'}</h2>
+      ${rv.sprung.length ? `<div>${rv.sprung.map(chip).join(', ')} ซุ่มโจมตีสำเร็จ! คนที่โหวตเขาโดนหมด</div>` : ''}
+      <div class="small">ถูกกำจัด ${rv.out.length} คน · เหลือรอด ${rv.left.length} คน</div></div>`;
+    return `${hero}
+      ${rv.revote ? '' : `<div class="panel"><h3>☠️ ถูกกำจัด</h3>${rv.out.length ? rv.out.map(o => `<div>${chip(o.id)} <span class="muted small">— ${esc(o.why)}</span></div>`).join('') : '<div class="muted">ไม่มี</div>'}
+        <h3 style="margin-top:10px">🙂 ยังรอด</h3><div>${rv.left.length ? rv.left.map(chip).join(' · ') : '<span class="muted">ไม่มีใครรอด!</span>'}</div></div>`}
+      <div class="panel"><h3>📊 คะแนนโหวต</h3>${counts}<h3 style="margin-top:10px">ใครโหวตใคร</h3><div class="small">${voteList}</div></div>`;
+  }
+
+  function showdownPanel() {
+    const sd = V.sd, inIt = sd.pair.includes(V.me);
+    const pick = ui.sd;
+    return `<div class="result-hero agents"><div class="big">⚔️</div><h2>${sd.pair.map(chip).join(' vs ')}</h2>
+        <div class="small">เจรจากันในแชท แล้วเลือกการ์ดลับ เปิดพร้อมกันเมื่อเลือกครบหรือหมดเวลา (ไม่เลือก = ${CARD[R.showdownDefault][1]})</div></div>
+      ${inIt ? (sd.mine ? `<div class="panel center">🔒 คุณเลือก <b>${CARD[sd.mine][0]} ${CARD[sd.mine][1]}</b> แล้ว รออีกฝ่าย…</div>` : `<div class="panel stack">
+        <div class="gvote">${Object.entries(CARD).map(([k, [e, l]]) => `<button class="gvc ${pick === k ? 'on' : ''}" data-act="sdpick" data-v="${k}"><span style="font-size:1.8rem">${e}</span><br>${l}</button>`).join('')}</div>
+        <button class="good" data-act="sdconfirm" ${pick ? '' : 'disabled'}>✅ ยืนยันการ์ด</button></div>`)
+      : `<div class="panel center muted">👀 รอดูทั้งสองคนตัดสินใจ… (เลือกแล้ว ${sd.picked.length}/2)</div>`}
+      <div class="panel small"><b>ผลลัพธ์</b><br>🤝+🤝 แบ่งเท่ากัน · 🤝+🗡️ คนขโมยได้หมด · 🗡️+🗡️ ไม่มีใครได้ · 🏃 คว้าการ์ดค่าสูงสุด 1 ใบแล้วหนี ที่เหลือเป็นของอีกฝ่าย (คว้าทั้งคู่: คนละใบ ที่เหลือหาย)</div>`;
+  }
+
+  function endPanel() {
+    const e = V.end;
+    const cards = `<div class="gpot">${e.pot.map(v => `<div class="gcard">${v}</div>`).join('')}</div><div class="center muted small">มูลค่ารวม ${sum(e.pot)} คะแนน</div>`;
+    let text;
+    if (e.kind === 'none') text = `☠️ ไม่มีใครรอดเลย ทองทั้งหมด${e.carried ? 'ทบไปรอบปล้นหน้า' : 'หายไป'}`;
+    else if (e.kind === 'solo') text = `👑 ${chip(e.dist[0].id)} รอดคนเดียว ได้ทองทั้งหมด +${e.dist[0].total}`;
+    else text = `${e.dist.map(d => `${chip(d.id)} เลือก ${CARD[e.picks[d.id]][0]} ${CARD[e.picks[d.id]][1]} → <b>+${d.total}</b>`).join('<br>')}<div class="small muted" style="margin-top:4px">${esc(e.dist[0].how)}</div>`;
+    return `<div class="panel center stack"><h2>💰 แจกทอง</h2>${cards}<div>${text}</div>${e.tieAtGoal ? '<div>🤝 คะแนนสูงสุดเท่ากัน เล่นต่ออีกรอบปล้น</div>' : ''}</div>`;
+  }
+
+  function overPanel() {
+    const w = pl(V.winner);
+    const rows = [...V.players].sort((a, b) => b.score - a.score).map(p => `<tr><td style="text-align:left">${chip(p.id)}</td><td>💰${p.score}</td><td>${p.st.wins}</td><td>${p.st.survived}</td><td>${p.st.out}</td><td>${p.st.ambushHits}</td></tr>`).join('');
+    return `<div class="result-hero agents"><div class="big">🏆</div><h2>${chip(V.winner)} ชนะ!</h2><div>ทองรวม ${w ? w.score : 0} คะแนน (เป้าหมาย ${V.goal})</div></div>
+      <div class="panel"><h3>📊 คะแนนและสถิติ</h3><table class="tbl"><tr><th style="text-align:left">ผู้เล่น</th><th>ทอง</th><th>ได้ทอง (รอบ)</th><th>รอดถึงจบรอบ</th><th>ถูกกำจัด</th><th>ซุ่มสำเร็จ</th></tr>${rows}</table>
+      <div class="muted small" style="margin-top:6px">เล่นไป ${V.heistN} รอบปล้น</div></div>
+      ${amHost() ? '<button class="good" data-act="again">🔁 เล่นอีกครั้ง (กลับห้องรอ)</button>' : '<div class="center muted">⏳ รอหัวห้องกดเล่นอีกครั้ง…</div>'}`;
+  }
+
+  function renderGame() {
+    let body = '';
+    const mine = myP();
+    if (V.phase === 'conspire') {
+      const n = V.players.filter(p => p.alive).length;
+      body = `<div class="panel center stack"><h2>🤫 เจรจา${V.cand ? 'ก่อนโหวตใหม่' : ''}</h2>
+        <div class="muted">ตกลงกันว่าจะโหวตใคร หลอกกันได้ เปลี่ยนใจได้ตลอด! หมดเวลาแล้วเข้าสู่การโหวตลับอัตโนมัติ</div>
+        ${V.cand ? `<div>โหวตใหม่ได้เฉพาะ: ${V.cand.map(chip).join(' · ')}</div>` : ''}
+        ${mine.alive ? (V.readyVote.includes(V.me) ? `<div class="muted">✅ คุณพร้อมโหวตแล้ว (${V.readyVote.length}/${n})</div>` : `<button class="secondary" data-act="readyVote">🗳️ พร้อมโหวตแล้ว (${V.readyVote.length}/${n})</button>`) : '<div class="muted">☠️ คุณถูกกำจัดในรอบปล้นนี้</div>'}
+        <div class="muted small">ถ้าคนที่รอดกดพร้อมครบทุกคน จะเริ่มโหวตทันที</div></div>`;
+    } else if (V.phase === 'vote') body = voteCards();
+    else if (V.phase === 'reveal') body = revealPanel();
+    else if (V.phase === 'showdown') body = showdownPanel();
+    else if (V.phase === 'heistEnd') body = endPanel();
+    else if (V.phase === 'over') body = endPanel() + overPanel();
+    setApp(topbar() + connBanner() + header() + body + chatPanel() +
+      `<div class="panel"><h3>ผู้เล่น</h3>${playerRows({ sort: V.phase === 'over' || V.phase === 'heistEnd' })}</div>
+      <button class="ghost" data-act="leave">ออกจากห้อง</button>`);
+  }
+
+  function renderModal() {
+    if (ui.modal !== 'rules') { $modal.innerHTML = ''; return; }
+    $modal.innerHTML = `<div class="modal-bg" data-act="close"><div class="modal rules" data-stop>
+      <h2>📖 วิธีเล่น ขุมทองหักหลัง 💰</h2>
+      <h3>สร้างห้องและเข้าร่วม</h3><ul>
+        <li>กด "สร้างห้องใหม่" ระบบให้รหัส 6 ตัว ส่งลิงก์หรือ QR ให้เพื่อน (เข้าได้เฉพาะคนที่มีรหัส)</li>
+        <li>เพื่อนใส่ชื่อ เลือกสีที่ไม่ซ้ำ แล้วกด "พร้อมแล้ว" ครบ ${R.minPlayers}–${R.maxPlayers} คน หัวห้องกดเริ่ม</li>
+        <li>หลุดเน็ตให้เปิดลิงก์เดิมจากเครื่องเดิม จะกลับเข้าเกมได้ ถ้าหัวห้องออก ระบบโอนหัวห้องให้คนถัดไป</li></ul>
+      <h3>เป้าหมาย</h3><ul><li>สะสมทองให้ถึง ${R.goal(6)} คะแนน (6–9 คน) หรือ ${R.goal(10)} คะแนน (10–12 คน) ก่อนคนอื่น</li>
+        <li>แต่ละรอบปล้นมีการ์ดทอง ${R.goldPerHeist} ใบกลางโต๊ะ (ใบละ 3–5 คะแนน คว่ำไว้ เปิดตอนแจก) คนที่รอดถึงตอนท้ายเท่านั้นที่ได้ทอง</li></ul>
+      <h3>1. เจรจา (${R.conspireSec} วินาที)</h3><ul><li>คุยในแชทหรือคุยกันจริง ตกลงว่าจะโหวตใคร จับกลุ่ม หลอก หักหลังได้หมด</li></ul>
+      <h3>2. โหวตลับ (${R.voteSec} วินาที)</h3><ul>
+        <li>คนที่รอดทุกคนเลือกการ์ดสีของคนอื่น (โหวตตัวเองไม่ได้) เปลี่ยนได้จนกว่าจะกดยืนยัน</li>
+        <li>ไม่มีใครเห็นโหวตจนกว่าทุกคนจะส่งหรือหมดเวลา แล้วเปิดพร้อมกัน</li></ul>
+      <h3>3. ผลโหวต</h3><ul>
+        <li>คนที่ได้โหวตมากที่สุดคือ "เป้า" และถูกกำจัด</li>
+        <li>คนที่โหวตตรงกับเป้ารอด คนที่โหวตไม่ตรงเป้าถูกกำจัดด้วย${R.noVote === 'eliminate' ? ' · ไม่โหวตภายในเวลาก็ถูกกำจัด' : ''}</li>
+        <li>เสมอ: เจรจา ${R.revoteConspireSec} วินาทีแล้วโหวตใหม่เฉพาะคนที่เสมอ ถ้าเสมออีก ทุกคนที่เสมอเป็นเป้า</li></ul>
+      <h3>🪤 ซุ่มโจมตี</h3><ul>
+        <li>ทุกคนมีการ์ดซุ่มโจมตี ${R.ambushPerHeist} ใบต่อรอบปล้น ใช้แทนการโหวตได้</li>
+        <li>ถ้าคุณซุ่มแล้วกลายเป็นเป้า: คุณรอด และทุกคนที่โหวตคุณถูกกำจัด!</li>
+        <li>ถ้าซุ่มแล้วไม่ได้เป็นเป้า: คุณถูกกำจัด</li></ul>
+      <h3>เอาตัวรอดและจบรอบปล้น</h3><ul>
+        <li>วนเจรจา-โหวตไปเรื่อย ๆ จนเหลือไม่เกิน 2 คน คนที่ถูกกำจัดดูต่อได้แต่เล่นไม่ได้จนรอบปล้นใหม่</li>
+        <li>เหลือ 1 คน: ได้ทองทั้งหมด · ไม่เหลือใคร: ทองทบไปรอบหน้า</li></ul>
+      <h3>⚔️ ดวลรอบสุดท้าย (เหลือ 2 คน)</h3><ul>
+        <li>เจรจากันแล้วเลือกการ์ดลับพร้อมกัน: 🤝 แบ่ง · 🗡️ ขโมย · 🏃 คว้าหนึ่งแล้วหนี</li>
+        <li>แบ่ง+แบ่ง = แบ่งเท่ากัน · แบ่ง+ขโมย = คนขโมยได้หมด · ขโมย+ขโมย = ไม่มีใครได้</li>
+        <li>คว้าหนึ่งแล้วหนี = ได้การ์ดค่าสูงสุด 1 ใบแน่นอน ที่เหลือเป็นของอีกฝ่าย (ถ้าคว้าทั้งคู่ ได้คนละใบ ที่เหลือหาย)</li></ul>
+      <h3>ชนะ</h3><ul><li>จบรอบปล้นแล้วใครทองถึงเป้าหมายและมากที่สุดคนเดียว ชนะ ถ้าเท่ากันเล่นต่ออีกรอบปล้น</li></ul>
+      <button data-act="close">เข้าใจแล้ว</button></div></div>`;
+  }
+
+  // ---------------------------------------------------------------- events
+  function readName() {
+    const el = document.getElementById('name');
+    const n = cleanName(el && el.value);
+    if (!n) { toast('ใส่ชื่อก่อนนะ'); el && el.focus(); return false; }
+    me.name = n; saveMe(); return true;
+  }
+  function sendChat() {
+    const el = document.getElementById('msg');
+    if (!el || !el.value.trim()) return;
+    act({ t: 'chat', text: el.value }); el.value = '';
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-act]');
+    if (!t) return;
+    if (t.dataset.act === 'close' && e.target.closest('[data-stop]') && t.classList.contains('modal-bg')) return;
+    const d = t.dataset;
+    switch (d.act) {
+      case 'rules': e.preventDefault(); ui.modal = 'rules'; renderModal(); break;
+      case 'close': ui.modal = null; renderModal(); break;
+      case 'create': if (readName()) startHost(null); break;
+      case 'join': {
+        if (!readName()) break;
+        const c = ((document.getElementById('code') || {}).value || qs.get('room') || '').toUpperCase().replace(/\s/g, '');
+        if (c.length !== CODE_LEN) { toast(`ใส่รหัสห้อง ${CODE_LEN} ตัว`); break; }
+        startJoin(c, false); break;
+      }
+      case 'forget-room': qs.delete('room'); history.replaceState(null, '', location.pathname + keepParams()); render(); break;
+      case 'leave': leave(false); break;
+      case 'share': {
+        const link = inviteLink();
+        if (navigator.share) navigator.share({ title: 'มาเล่น ขุมทองหักหลัง กัน', text: `รหัสห้อง ${code}`, url: link }).catch(() => {});
+        else navigator.clipboard.writeText(link).then(() => toast('คัดลอกลิงก์แล้ว'), () => prompt('คัดลอกลิงก์นี้', link));
+        break;
+      }
+      case 'copy': { const link = inviteLink(); navigator.clipboard.writeText(link).then(() => toast('คัดลอกลิงก์แล้ว'), () => prompt('คัดลอกลิงก์นี้', link)); break; }
+      case 'color':
+        if (!V) { me.color = d.v; saveMe(); renderEntry(); }
+        else act({ t: 'color', v: d.v });
+        break;
+      case 'ready': act({ t: 'ready', v: !!d.v }); break;
+      case 'start': act({ t: 'start' }); break;
+      case 'send': sendChat(); break;
+      case 'readyVote': act({ t: 'readyVote' }); break;
+      case 'pick': ui.pick = d.v; render(); break;
+      case 'confirmVote': if (ui.pick) act({ t: 'vote', target: ui.pick }); break;
+      case 'sdpick': ui.sd = d.v; render(); break;
+      case 'sdconfirm': if (ui.sd) act({ t: 'pick', v: ui.sd }); break;
+      case 'again': act({ t: 'again' }); break;
+      case 'kick': if (confirm(`เชิญ ${name(d.id)} ออกจากห้อง?`)) act({ t: 'kick', target: d.id }); break;
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    if (e.target.id === 'code') document.querySelector('[data-act="join"]').click();
+    else if (e.target.id === 'msg') sendChat();
+  });
+  window.addEventListener('beforeunload', e => {
+    if (isHost && !TEST && S && S.players.some(p => p.connected && p.id !== me.id)) { e.preventDefault(); e.returnValue = ''; }
+  });
+  setInterval(() => {
+    const el = document.getElementById('timer');
+    if (!el || !V || !V.left) return;
+    const l = leftNow(); el.textContent = fmt(l); el.className = 'timer gt ' + (l < 10000 ? 'low' : '');
+  }, 250);
+
+  // ---------------------------------------------------------------- boot
+  if (TEST) {
+    me.name = qs.get('autoname') || me.name || 'ผู้เล่น';
+    me.id = 'test' + qs.get('as') + '-' + (qs.get('hostcode') || qs.get('room') || '');
+    me.color = COLORS[(+qs.get('as') || 0) % COLORS.length][0];
+    if (qs.get('hostcode')) startHost(null);
+    else if (qs.get('room')) setTimeout(() => startJoin(qs.get('room'), true), 1500 + 300 * (+qs.get('as') || 0));
+  } else {
+    const sess = JSON.parse(localStorage.getItem(NS + 'gold.session') || 'null');
+    const fresh = sess && Date.now() - sess.t < ROOM_TTL;
+    const linkRoom = (qs.get('room') || '').toUpperCase();
+    if (fresh && sess.host && (!linkRoom || linkRoom === sess.code)) {
+      const saved = JSON.parse(localStorage.getItem(NS + 'gold.host.' + sess.code) || 'null');
+      if (saved) startHost(saved); else render();
+    } else if (fresh && !sess.host && me.name && (!linkRoom || linkRoom === sess.code)) startJoin(sess.code, true);
+    else render();
+  }
+
+  window.__gold = { get V() { return V; }, get S() { return S; }, me, R };
+})();
+
+</script>
+</body>
+</html>

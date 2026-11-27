@@ -197,6 +197,44 @@ table.tbl th, table.tbl td { border-bottom: 1px solid var(--line); padding: 5px 
 table.tbl tr.now td { color: var(--accent); font-weight: 600; }
 .secret.killer { background: linear-gradient(160deg, #7a1f3a, #3d0f1d); border-color: var(--accent2); }
 .secret.drunk { background: linear-gradient(160deg, #6b4a12, #3a2708); border-color: var(--accent); }
+body.monitor .wrap { max-width: 1280px; }
+.mgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+.mgrid > * > .panel:first-child, .mgrid > .panel { margin-top: 0; }
+@media (max-width: 800px) { .mgrid { grid-template-columns: 1fr; } }
+/* herd */
+textarea { width: 100%; box-sizing: border-box; background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; resize: vertical; }
+.hgroup { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; cursor: default; }
+.hgroup[data-act] { cursor: pointer; }
+.hgroup.sel { border: 2px solid var(--accent); background: #2c2552; }
+.hgroup.win { border-color: var(--good); }
+.hg-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.hg-n { font-weight: 800; font-size: 1.2rem; color: var(--accent); min-width: 1.4em; }
+.hg-m { padding: 2px 0; }
+.hg-a { font-weight: 600; }
+/* gold */
+.gchip { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1px solid #fff6; margin-right: 5px; vertical-align: -1px; box-shadow: 0 0 8px var(--c); }
+.gchip.big { width: 16px; height: 16px; flex: none; }
+.players li.dead .name { text-decoration: line-through; opacity: .6; }
+.gdead { color: var(--bad); font-size: .8rem; text-decoration: none; display: inline-block; }
+.gcolors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.gcol { padding: 8px 2px; background: #1b1536; color: var(--text); border: 2px solid var(--c); font-size: .72rem; border-radius: 10px; }
+.gcol span::before { content: ''; display: block; width: 18px; height: 18px; margin: 0 auto 3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.gcol.on { background: var(--c); color: #000; font-weight: 700; }
+.gcol:disabled { opacity: .2; }
+.gtable { border: 1px solid #ff3df0; box-shadow: 0 0 18px #ff3df044, inset 0 0 20px #00e5ff22; }
+.gphase { flex: none; background: #ff3df0; color: #1a0018; padding: 3px 12px; border-radius: 99px; font-weight: 700; }
+.timer.gt { font-size: 1.6rem; flex: none; text-align: right; color: #00e5ff; text-shadow: 0 0 10px #00e5ff88; }
+.timer.gt.low { color: var(--accent2); }
+.gpot { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.gcard { width: 44px; height: 62px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; color: #2a1a00; background: linear-gradient(160deg, #ffe680, #d99a00); box-shadow: 0 0 12px #ffcc0066; }
+.gcard.back { background: repeating-linear-gradient(45deg, #3a2a10, #3a2a10 6px, #4c3815 6px, #4c3815 12px); color: #ffcc00; border: 1px solid #ffcc0066; }
+.gvote { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.gvc { background: #1b1536; color: var(--text); border: 2px solid var(--c, var(--line)); display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; min-height: 56px; }
+.gvc.on { background: var(--c, #ff3df0); color: #000; font-weight: 700; box-shadow: 0 0 14px var(--c, #ff3df0); }
+.gvc.amb { --c: #ff3df0; }
+.gchat { max-height: 190px; overflow: auto; font-size: .9rem; background: #120e24; border-radius: 10px; padding: 8px 10px; }
+.gchat div { padding: 2px 0; }
+.gchat .sys { color: #00e5ff; font-size: .82rem; }
 
 </style>
 </head>
@@ -2523,7 +2561,7 @@ var qrcode = function() {
     return p ? p.split(',') : DEFAULT_BROKERS;
   }
   const rid = n => { let s = ''; while (s.length < n) s += Math.random().toString(36).slice(2); return s.slice(0, n); };
-  function newCode() { let s = ''; for (let i = 0; i < 4; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return s; }
+  function newCode(n = 4) { let s = ''; for (let i = 0; i < n; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return s; }
 
   // ---------------------------------------------------------------- tiny MQTT 3.1.1 client (QoS 0)
   const enc = new TextEncoder(), dec = new TextDecoder();
@@ -3001,7 +3039,7 @@ window.SPY_DATA = {
     const isH = pid === S.hostId;
     switch (a.t) {
       case 'minutes':
-        if (isH && (S.phase === 'lobby' || S.phase === 'result')) S.minutes = Math.min(10, Math.max(3, +a.v || 6));
+        if (isH && (S.phase === 'lobby' || S.phase === 'result')) S.minutes = Math.min(15, Math.max(1, Math.round(+a.v) || 6));
         break;
       case 'spies':
         if (isH && (S.phase === 'lobby' || S.phase === 'result')) S.spies = Math.min(5, Math.max(1, +a.v || 1));
@@ -3230,6 +3268,14 @@ window.SPY_DATA = {
       <div class="seg">${[1, 2, 3, 4, 5].map(n => `<button class="${Math.min(V.spies, cap) === n ? 'on' : ''}" data-act="spies" data-v="${n}" ${host && n <= cap ? '' : 'disabled'}>${n}</button>`).join('')}</div>`;
   }
 
+  function minuteCtl(host) {
+    const m = V.minutes, dis = c => host && c ? '' : 'disabled';
+    return `<div class="seg">
+        <button data-act="minutes" data-v="${m - 1}" ${dis(m > 1)}>−</button>
+        <button class="on" disabled style="opacity:1;flex:2">${m} นาที</button>
+        <button data-act="minutes" data-v="${m + 1}" ${dis(m < 15)}>+</button></div>
+      <div class="seg">${[5, 7, 10, 15].map(x => `<button class="${m === x ? 'on' : ''}" data-act="minutes" data-v="${x}" ${dis(true)}>${x}</button>`).join('')}</div>`;
+  }
   function topbar(right) {
     return `<div class="topbar"><a href="index.html${keepParams()}">← หน้าแรก</a>${right || ''}<a href="#" data-act="rules">📖 กติกา</a></div>`;
   }
@@ -3307,8 +3353,8 @@ window.SPY_DATA = {
         ${playerList()}
       </div>
       <div class="panel stack">
-        <div><b>⏱️ เวลาต่อรอบ</b> <span class="muted small">(แนะนำ 5–7 นาที)</span></div>
-        <div class="seg">${[5, 6, 7].map(m => `<button class="${V.minutes === m ? 'on' : ''}" data-act="minutes" data-v="${m}" ${host ? '' : 'disabled'}>${m} นาที</button>`).join('')}</div>
+        <div><b>⏱️ เวลาต่อรอบ</b> <span class="muted small">(ปรับได้ 1–15 นาที · แนะนำ 5–7)</span></div>
+        ${minuteCtl(host)}
         ${spySeg(host)}
         ${host ? `
           <button class="good" data-act="start" ${online < MIN_PLAYERS || online > MAX_PLAYERS ? 'disabled' : ''}>🚀 เริ่มเกม</button>
@@ -3464,7 +3510,7 @@ window.SPY_DATA = {
       <div class="panel"><h3>🏆 คะแนนรวม</h3>${playerList({ sort: true, mark })}
         <div class="muted small" style="margin-top:6px">สายลับชนะ +2 ให้สายลับทุกคน · คนปกติชนะ +1 ทุกคนที่ไม่ใช่สายลับ · สายลับทายสถานที่ถูก +1</div></div>
       ${host ? `<div class="panel stack">
-          <div class="seg">${[5, 6, 7].map(m => `<button class="${V.minutes === m ? 'on' : ''}" data-act="minutes" data-v="${m}">${m} นาที</button>`).join('')}</div>
+          <div><b>⏱️ เวลาต่อรอบ</b> <span class="muted small">(1–15 นาที)</span></div>${minuteCtl(true)}
           ${spySeg(true)}
           <button class="good" data-act="start">🔁 เล่นรอบใหม่</button>
           <button class="secondary" data-act="lobby">กลับห้องรอ (เชิญคนเพิ่ม)</button></div>`
@@ -3499,7 +3545,7 @@ window.SPY_DATA = {
         <h3>4. กติกาพิเศษ</h3><ul>
           <li>ใครก็กด "เรียกโหวต" ได้ทุกเมื่อ และเมื่อหมดเวลาจะมีโหวตรอบสุดท้าย</li>
           <li>ถ้าผู้เล่นโหวตผิดคน สายลับชนะ (คะแนนเสมอโหวตใหม่ได้ 1 ครั้ง)</li>
-          <li>แนะนำให้ตั้งเวลาเกมละ 5–7 นาที</li></ul>
+          <li>หัวห้องปรับเวลาได้ 1–15 นาที (แนะนำ 5–7 นาที)</li></ul>
         <h3>🕵️🕵️ เมื่อมีสายลับหลายคน</h3><ul>
           <li>โหวตถูกตัว สายลับคนนั้นทายสถานที่ แล้วตกรอบ เล่นต่อจนกว่าจะจับครบทุกคน (ถ้าหมดเวลาแล้วก็โหวตรอบสุดท้ายต่อ)</li>
           <li>โหวตผิดคนเมื่อไหร่ ฝ่ายสายลับชนะทันที และสายลับที่เหลือทุกคนได้ทายสถานที่</li>

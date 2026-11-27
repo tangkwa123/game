@@ -197,6 +197,44 @@ table.tbl th, table.tbl td { border-bottom: 1px solid var(--line); padding: 5px 
 table.tbl tr.now td { color: var(--accent); font-weight: 600; }
 .secret.killer { background: linear-gradient(160deg, #7a1f3a, #3d0f1d); border-color: var(--accent2); }
 .secret.drunk { background: linear-gradient(160deg, #6b4a12, #3a2708); border-color: var(--accent); }
+body.monitor .wrap { max-width: 1280px; }
+.mgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+.mgrid > * > .panel:first-child, .mgrid > .panel { margin-top: 0; }
+@media (max-width: 800px) { .mgrid { grid-template-columns: 1fr; } }
+/* herd */
+textarea { width: 100%; box-sizing: border-box; background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; resize: vertical; }
+.hgroup { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; cursor: default; }
+.hgroup[data-act] { cursor: pointer; }
+.hgroup.sel { border: 2px solid var(--accent); background: #2c2552; }
+.hgroup.win { border-color: var(--good); }
+.hg-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.hg-n { font-weight: 800; font-size: 1.2rem; color: var(--accent); min-width: 1.4em; }
+.hg-m { padding: 2px 0; }
+.hg-a { font-weight: 600; }
+/* gold */
+.gchip { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1px solid #fff6; margin-right: 5px; vertical-align: -1px; box-shadow: 0 0 8px var(--c); }
+.gchip.big { width: 16px; height: 16px; flex: none; }
+.players li.dead .name { text-decoration: line-through; opacity: .6; }
+.gdead { color: var(--bad); font-size: .8rem; text-decoration: none; display: inline-block; }
+.gcolors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.gcol { padding: 8px 2px; background: #1b1536; color: var(--text); border: 2px solid var(--c); font-size: .72rem; border-radius: 10px; }
+.gcol span::before { content: ''; display: block; width: 18px; height: 18px; margin: 0 auto 3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.gcol.on { background: var(--c); color: #000; font-weight: 700; }
+.gcol:disabled { opacity: .2; }
+.gtable { border: 1px solid #ff3df0; box-shadow: 0 0 18px #ff3df044, inset 0 0 20px #00e5ff22; }
+.gphase { flex: none; background: #ff3df0; color: #1a0018; padding: 3px 12px; border-radius: 99px; font-weight: 700; }
+.timer.gt { font-size: 1.6rem; flex: none; text-align: right; color: #00e5ff; text-shadow: 0 0 10px #00e5ff88; }
+.timer.gt.low { color: var(--accent2); }
+.gpot { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.gcard { width: 44px; height: 62px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; color: #2a1a00; background: linear-gradient(160deg, #ffe680, #d99a00); box-shadow: 0 0 12px #ffcc0066; }
+.gcard.back { background: repeating-linear-gradient(45deg, #3a2a10, #3a2a10 6px, #4c3815 6px, #4c3815 12px); color: #ffcc00; border: 1px solid #ffcc0066; }
+.gvote { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.gvc { background: #1b1536; color: var(--text); border: 2px solid var(--c, var(--line)); display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; min-height: 56px; }
+.gvc.on { background: var(--c, #ff3df0); color: #000; font-weight: 700; box-shadow: 0 0 14px var(--c, #ff3df0); }
+.gvc.amb { --c: #ff3df0; }
+.gchat { max-height: 190px; overflow: auto; font-size: .9rem; background: #120e24; border-radius: 10px; padding: 8px 10px; }
+.gchat div { padding: 2px 0; }
+.gchat .sys { color: #00e5ff; font-size: .82rem; }
 
 </style>
 </head>
@@ -2523,7 +2561,7 @@ var qrcode = function() {
     return p ? p.split(',') : DEFAULT_BROKERS;
   }
   const rid = n => { let s = ''; while (s.length < n) s += Math.random().toString(36).slice(2); return s.slice(0, n); };
-  function newCode() { let s = ''; for (let i = 0; i < 4; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return s; }
+  function newCode(n = 4) { let s = ''; for (let i = 0; i < n; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return s; }
 
   // ---------------------------------------------------------------- tiny MQTT 3.1.1 client (QoS 0)
   const enc = new TextEncoder(), dec = new TextDecoder();
@@ -2714,7 +2752,9 @@ var qrcode = function() {
   const qs = new URLSearchParams(location.search);
   // test mode (test.html): several players in one browser, each frame with its own storage
   const TEST = qs.has('as');
-  const NS = TEST ? 'test' + qs.get('as') + '.' : '';
+  // monitor mode (?monitor=1&room=CODE): a public screen that only shows what everyone may see
+  const MONITOR = qs.has('monitor');
+  const NS = TEST ? 'test' + qs.get('as') + '.' : MONITOR ? 'mon.' : '';
 
   const ROLES = {
     killer:     { n: 'ฆาตกร', i: '🔪', team: 'killer', d: 'กลางคืนเลือกห้องที่จะลงมือ 1 ห้อง ทำให้ทุกคนสับสนจนรอดครบ 4 วัน หรือฆ่าจนคนที่เหลือเท่ากับฝ่ายคุณ' },
@@ -2814,9 +2854,27 @@ var qrcode = function() {
     return v;
   }
 
+  const monitors = new Set();
+  function publicView() {
+    const g = S.g;
+    const v = { monitor: true, code: S.code, phase: S.phase, hostId: S.hostId, me: null,
+      players: S.players.map(p => ({ id: p.id, name: p.name, connected: p.connected, score: p.score })), g: null };
+    if (g) {
+      const ended = S.phase === 'result';
+      v.g = {
+        n: g.n, day: g.day, floors: g.floors, board: g.board, players: g.players, dead: g.dead,
+        timeLeft: timeLeft(), paused: g.paused, news: g.news, log: g.log.slice(-60), result: g.result,
+        vote: S.phase === 'vote' ? { voted: Object.keys(g.votes), candidates: g.candidates } : null,
+        night: S.phase === 'night' ? { done: Object.keys(g.actions) } : null,
+        reveal: ended ? g.players.map(x => ({ id: x, role: g.roles[x], room: g.room[x] })) : null,
+      };
+    }
+    return v;
+  }
   function broadcast() {
     if (!S) return;
     for (const [connId, pid] of connToPlayer) net.send(connId, { t: 'state', v: view(pid) });
+    if (monitors.size) { const pv = publicView(); for (const c of monitors) net.send(c, { t: 'state', v: pv }); }
     localStorage.setItem(NS + 'hotel.host.' + S.code, JSON.stringify(S));
     receive(view(me.id));
   }
@@ -3094,6 +3152,7 @@ var qrcode = function() {
       onOpen() { status = 'open'; broadcast(); },
       onData(connId, m) {
         if (!m) return;
+        if (m.t === 'hello' && m.monitor) { monitors.add(connId); net.send(connId, { t: 'state', v: publicView() }); return; }
         if (m.t === 'hello' && m.id) {
           for (const [c, p] of [...connToPlayer]) if (p === m.id && c !== connId) { connToPlayer.delete(c); net.kick(c); }
           if (!addPlayer(m.id, m.name)) { net.send(connId, { t: 'toast', text: 'ห้องเต็มแล้ว' }); return; }
@@ -3102,6 +3161,7 @@ var qrcode = function() {
         } else if (m.t === 'act' && connToPlayer.has(connId)) handle(connToPlayer.get(connId), m.a || {});
       },
       onClose(connId) {
+        monitors.delete(connId);
         const pid = connToPlayer.get(connId);
         connToPlayer.delete(connId);
         if (pid && ![...connToPlayer.values()].includes(pid)) {
@@ -3132,7 +3192,7 @@ var qrcode = function() {
     localStorage.setItem(NS + 'hotel.session', JSON.stringify({ code, host: false, t: Date.now() }));
     render();
     net = PartyNet.join('hotel', code, {
-      onOpen() { status = 'open'; resumeTries = 0; net.send({ t: 'hello', id: me.id, name: me.name }); render(); },
+      onOpen() { status = 'open'; resumeTries = 0; net.send(MONITOR ? { t: 'hello', monitor: true } : { t: 'hello', id: me.id, name: me.name }); render(); },
       onData(m) {
         if (m.t === 'state') receive(m.v);
         else if (m.t === 'toast') toast(m.text);
@@ -3204,12 +3264,20 @@ var qrcode = function() {
         <p class="muted small">ถ้านานเกินไป ลองเช็กว่าหัวห้องยังเปิดหน้าเกมอยู่</p><button class="ghost" data-act="leave">ยกเลิก</button></div>` + connBanner());
       return renderModal();
     }
-    if (V.phase === 'lobby') renderLobby();
+    if (V.monitor) renderMonitor();
+    else if (V.phase === 'lobby') renderLobby();
     else renderGame();
     renderModal();
   }
 
   function renderEntry() {
+    if (MONITOR) {
+      $app.innerHTML = topbar() + `<div class="hub-head"><div class="logo">📺</div><h1>จอมอนิเตอร์ โรงแรมรัตติกาล</h1>
+        <p class="muted">แสดงผังโรงแรมและเหตุการณ์สำหรับทุกคนดู ไม่แสดงข้อมูลลับ</p></div>
+        <div class="panel stack"><input type="text" id="code" class="code" maxlength="4" placeholder="รหัส" autocomplete="off">
+        <button data-act="monitorJoin">📺 เปิดจอมอนิเตอร์ของห้องนี้</button></div>`;
+      return;
+    }
     const room = (qs.get('room') || '').toUpperCase();
     $app.innerHTML = topbar() + `
       <div class="hub-head"><div class="logo">🏨🔪</div><h1>โรงแรมรัตติกาล</h1>
@@ -3258,6 +3326,44 @@ var qrcode = function() {
       ${host && V.floorsSetting ? '<button class="small ghost" data-act="floors" data-v="0">↩️ กลับไปใช้ค่าตามตาราง</button>' : ''}</div>`;
   }
 
+  function renderMonitor() {
+    const g = V.g;
+    const host = name(V.hostId);
+    const plist = `<ul class="players">${V.players.map(p => `<li class="${p.connected ? '' : 'off'}"><span class="dot ${p.connected ? '' : 'off'}"></span>
+      <span class="name" style="${g && g.dead.includes(p.id) && V.phase !== 'lobby' ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(p.name)}${g && g.dead.includes(p.id) && V.phase !== 'lobby' ? ' 💀' : ''}</span>
+      ${V.phase === 'vote' && g.vote && g.players.includes(p.id) && !g.dead.includes(p.id) ? (g.vote.voted.includes(p.id) ? '✅' : '⌛') : ''}
+      ${V.phase === 'night' && g.night && g.players.includes(p.id) && !g.dead.includes(p.id) ? (g.night.done.includes(p.id) ? '😴' : '🌙') : ''}
+      <span class="score">${p.score}</span></li>`).join('')}</ul>`;
+    if (!g || V.phase === 'lobby') {
+      setApp(`<div class="center"><div class="logo" style="font-size:3rem">🏨🔪</div><h1>โรงแรมรัตติกาล</h1>
+        <div class="muted">ห้อง</div><div class="roomcode" style="font-size:4rem">${esc(V.code)}</div>
+        <p class="muted">รอหัวห้อง (${esc(host)}) เริ่มเกม… เข้าห้องด้วยรหัสนี้บนมือถือ</p></div>
+        <div class="panel"><h3>ผู้เข้าพัก (${V.players.filter(p => p.connected).length} คน)</h3>${plist}</div>`);
+      return;
+    }
+    const alive = g.players.filter(x => !g.dead.includes(x)).length;
+    const phase = { day: `☀️ กลางวัน วันที่ ${g.day}/${DAYS}`, vote: `🌆 พลบค่ำ วันที่ ${g.day}/${DAYS}: กำลังโหวต`, night: `🌙 คืนที่ ${g.day}: ทุกคนทำภารกิจลับ`, result: '🏁 จบเกม' }[V.phase];
+    let status = '';
+    if (V.phase === 'day') status = `<div class="timer" id="timer" style="font-size:3.5rem">${fmt(leftNow())}</div><div class="center">ถกเถียง หาพิรุธ!</div>`;
+    else if (V.phase === 'vote') status = `<div class="center" style="font-size:1.4rem">โหวตแล้ว ${g.vote.voted.length}/${alive} คน</div>${g.vote.candidates ? `<div class="banner">⚖️ เสมอ! โหวตใหม่เฉพาะห้อง ${g.vote.candidates.join(', ')}</div>` : ''}`;
+    else if (V.phase === 'night') status = `<div class="center" style="font-size:1.4rem">ส่งภารกิจแล้ว ${g.night.done.length}/${alive} คน</div><div class="center muted">🤫 เงียบ ๆ นะ</div>`;
+    else if (V.phase === 'result') {
+      const res = g.result;
+      status = `<div class="result-hero ${res.winner === 'town' ? 'agents' : 'spy'}"><div class="big">${res.winner === 'town' ? '🎉' : res.winner === 'drunk' ? '🍺' : '🔪'}</div>
+        <h1>${{ town: 'ฝ่ายผู้บริสุทธิ์ชนะ!', killer: 'ฝ่ายฆาตกรชนะ!', drunk: 'คนเมาชนะ!' }[res.winner]}</h1><div>${esc(res.text)}</div></div>
+        <ul class="players">${g.reveal.map(x => `<li><span class="name">${esc(name(x.id))}${g.dead.includes(x.id) ? ' 💀' : ''}</span><span>${ROLES[x.role].i} ${ROLES[x.role].n}</span><span class="muted small" style="min-width:4em;text-align:right">ห้อง ${x.room}</span></li>`).join('')}</ul>`;
+    }
+    setApp(`<div class="topbar"><span class="muted">📺 จอมอนิเตอร์ · ห้อง ${esc(V.code)}</span><a href="#" data-act="rules">📖 กติกา</a></div>
+      <h1 class="center">${phase}</h1>
+      ${g.news ? `<div class="news" style="font-size:1.3rem">${esc(g.news)}</div>` : ''}
+      <div class="mgrid">
+        <div class="panel"><h3>🏨 ผังโรงแรม</h3>${board()}</div>
+        <div><div class="panel stack">${status}</div>
+          <div class="panel"><h3>ผู้เข้าพัก (รอด ${alive}/${g.players.length})</h3>${plist}</div>
+          <div class="panel"><h3>บันทึกเหตุการณ์</h3><div class="log" style="max-height:260px">${g.log.slice().reverse().map(l => `<div>${esc(l)}</div>`).join('')}</div></div></div>
+      </div>`);
+  }
+
   function renderLobby() {
     const host = V.me === V.hostId;
     const online = V.players.filter(p => p.connected).length;
@@ -3268,6 +3374,7 @@ var qrcode = function() {
         <div class="qr" id="qr"></div>
         <div class="muted small">ให้เพื่อนสแกน QR หรือกดลิงก์เชิญ</div>
         <div class="row" style="margin-top:10px"><button class="secondary" data-act="share">🔗 แชร์ลิงก์เชิญ</button></div>
+        <div class="row" style="margin-top:8px"><button class="ghost" data-act="monitorLink">📺 ลิงก์จอมอนิเตอร์ (เปิดบนทีวี/โน้ตบุ๊ก)</button></div>
       </div>
       <div class="panel"><h3>ผู้เข้าพัก (${online} คน)</h3>${playerList()}</div>
       ${floorPanel(host, online)}
@@ -3310,7 +3417,7 @@ var qrcode = function() {
       html += '</div>';
     }
     html += `<div class="cols">${Array.from({ length: COLS }, (_, i) => `<div>แนว ${i + 1}</div>`).join('')}</div></div>
-      <div class="legend"><span>💀 พบศพก่อนเกม</span><span>🚪 ห้องว่าง</span><span>⚖️ ถูกรุมประชาทัณฑ์</span><span>🔪 ถูกฆาตกรรม</span><span>⭐ ห้องคุณ</span>${g.team ? '<span>🦹 เพื่อนร่วมทีม</span>' : ''}${g.lastLock ? '<span style="color:#6fb6ff">▢ ห้องที่คุณล็อกคืนก่อน</span>' : ''}</div>`;
+      <div class="legend"><span>💀 พบศพก่อนเกม</span><span>🚪 ห้องว่าง</span><span>⚖️ ถูกรุมประชาทัณฑ์</span><span>🔪 ถูกฆาตกรรม</span>${V.monitor ? '' : '<span>⭐ ห้องคุณ</span>'}${g.team ? '<span>🦹 เพื่อนร่วมทีม</span>' : ''}${g.lastLock ? '<span style="color:#6fb6ff">▢ ห้องที่คุณล็อกคืนก่อน</span>' : ''}</div>`;
     return html;
   }
 
@@ -3476,6 +3583,19 @@ var qrcode = function() {
       }
       case 'forget-room': qs.delete('room'); history.replaceState(null, '', location.pathname + keepParams()); render(); break;
       case 'leave': leave(false); break;
+      case 'monitorLink': {
+        const p = new URLSearchParams(location.search); p.set('room', code); p.set('monitor', '1');
+        const link = location.origin + location.pathname + '?' + p.toString();
+        if (location.protocol === 'file:') { window.open(link, '_blank'); break; }
+        navigator.clipboard.writeText(link).then(() => toast('คัดลอกลิงก์จอมอนิเตอร์แล้ว เปิดบนจอใหญ่ได้เลย'), () => prompt('ลิงก์จอมอนิเตอร์', link));
+        break;
+      }
+      case 'monitorJoin': {
+        const c = ((document.getElementById('code') || {}).value || '').toUpperCase().trim();
+        if (c.length !== 4) { toast('ใส่รหัสห้อง 4 ตัว'); break; }
+        location.search = '?' + new URLSearchParams(Object.assign(Object.fromEntries(qs), { room: c, monitor: '1' }));
+        break;
+      }
       case 'share': {
         const link = inviteLink();
         if (navigator.share) navigator.share({ title: 'มาเล่น โรงแรมรัตติกาล กัน', text: `รหัสห้อง ${code}`, url: link }).catch(() => {});
@@ -3513,7 +3633,11 @@ var qrcode = function() {
   setInterval(() => { const el = document.getElementById('timer'); if (!el || !V || !V.g) return; el.textContent = fmt(leftNow()); el.className = 'timer ' + (V.g.paused ? 'paused' : leftNow() < 30000 ? 'low' : ''); }, 250);
 
   // ================================================================ boot
-  if (TEST) {
+  if (MONITOR) {
+    document.body.classList.add('monitor');
+    if (qs.get('room')) startJoin(qs.get('room'), true);
+    else render();
+  } else if (TEST) {
     me.name = qs.get('autoname') || me.name || 'ผู้เล่น';
     me.id = 'test' + qs.get('as') + '-' + (qs.get('hostcode') || qs.get('room') || '');
     if (qs.get('hostcode')) startHost(null);

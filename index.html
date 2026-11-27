@@ -197,6 +197,44 @@ table.tbl th, table.tbl td { border-bottom: 1px solid var(--line); padding: 5px 
 table.tbl tr.now td { color: var(--accent); font-weight: 600; }
 .secret.killer { background: linear-gradient(160deg, #7a1f3a, #3d0f1d); border-color: var(--accent2); }
 .secret.drunk { background: linear-gradient(160deg, #6b4a12, #3a2708); border-color: var(--accent); }
+body.monitor .wrap { max-width: 1280px; }
+.mgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+.mgrid > * > .panel:first-child, .mgrid > .panel { margin-top: 0; }
+@media (max-width: 800px) { .mgrid { grid-template-columns: 1fr; } }
+/* herd */
+textarea { width: 100%; box-sizing: border-box; background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; resize: vertical; }
+.hgroup { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; cursor: default; }
+.hgroup[data-act] { cursor: pointer; }
+.hgroup.sel { border: 2px solid var(--accent); background: #2c2552; }
+.hgroup.win { border-color: var(--good); }
+.hg-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.hg-n { font-weight: 800; font-size: 1.2rem; color: var(--accent); min-width: 1.4em; }
+.hg-m { padding: 2px 0; }
+.hg-a { font-weight: 600; }
+/* gold */
+.gchip { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1px solid #fff6; margin-right: 5px; vertical-align: -1px; box-shadow: 0 0 8px var(--c); }
+.gchip.big { width: 16px; height: 16px; flex: none; }
+.players li.dead .name { text-decoration: line-through; opacity: .6; }
+.gdead { color: var(--bad); font-size: .8rem; text-decoration: none; display: inline-block; }
+.gcolors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.gcol { padding: 8px 2px; background: #1b1536; color: var(--text); border: 2px solid var(--c); font-size: .72rem; border-radius: 10px; }
+.gcol span::before { content: ''; display: block; width: 18px; height: 18px; margin: 0 auto 3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.gcol.on { background: var(--c); color: #000; font-weight: 700; }
+.gcol:disabled { opacity: .2; }
+.gtable { border: 1px solid #ff3df0; box-shadow: 0 0 18px #ff3df044, inset 0 0 20px #00e5ff22; }
+.gphase { flex: none; background: #ff3df0; color: #1a0018; padding: 3px 12px; border-radius: 99px; font-weight: 700; }
+.timer.gt { font-size: 1.6rem; flex: none; text-align: right; color: #00e5ff; text-shadow: 0 0 10px #00e5ff88; }
+.timer.gt.low { color: var(--accent2); }
+.gpot { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.gcard { width: 44px; height: 62px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; color: #2a1a00; background: linear-gradient(160deg, #ffe680, #d99a00); box-shadow: 0 0 12px #ffcc0066; }
+.gcard.back { background: repeating-linear-gradient(45deg, #3a2a10, #3a2a10 6px, #4c3815 6px, #4c3815 12px); color: #ffcc00; border: 1px solid #ffcc0066; }
+.gvote { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.gvc { background: #1b1536; color: var(--text); border: 2px solid var(--c, var(--line)); display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; min-height: 56px; }
+.gvc.on { background: var(--c, #ff3df0); color: #000; font-weight: 700; box-shadow: 0 0 14px var(--c, #ff3df0); }
+.gvc.amb { --c: #ff3df0; }
+.gchat { max-height: 190px; overflow: auto; font-size: .9rem; background: #120e24; border-radius: 10px; padding: 8px 10px; }
+.gchat div { padding: 2px 0; }
+.gchat .sys { color: #00e5ff; font-size: .82rem; }
 
 </style>
 </head>
@@ -213,7 +251,7 @@ table.tbl tr.now td { color: var(--accent); font-weight: 600; }
       <div>
         <h2>ใครคือสายลับ?</h2>
         <div class="muted small">ทุกคนรู้สถานที่ ยกเว้นสายลับ 1 คน ถามตอบกันให้เนียน แล้วจับตัวให้ได้!</div>
-        <div class="tags"><span class="tag">👥 4–15 คน</span><span class="tag">⏱️ 5–7 นาที</span><span class="tag">🕵️ สายลับ 1–5 คน</span><span class="tag">🎭 มีตัวละคร</span><span class="tag">🗣️ ถาม-ตอบ</span></div>
+        <div class="tags"><span class="tag">👥 4–15 คน</span><span class="tag">⏱️ ปรับเวลาได้ถึง 15 นาที</span><span class="tag">🕵️ สายลับ 1–5 คน</span><span class="tag">🎭 มีตัวละคร</span><span class="tag">🗣️ ถาม-ตอบ</span></div>
       </div>
     </a>
 
@@ -223,6 +261,24 @@ table.tbl tr.now td { color: var(--accent); font-weight: 600; }
         <h2>โรงแรมรัตติกาล</h2>
         <div class="muted small">ฆาตกรซ่อนอยู่ในห้องหนึ่งของโรงแรม ใช้ความสามารถลับตอนกลางคืน แล้วโหวตห้องให้ถูกภายใน 4 วัน</div>
         <div class="tags"><span class="tag">👥 5–15 คน</span><span class="tag">⏱️ 20–30 นาที</span><span class="tag">🤖 แอปเป็นผู้ดำเนินเกม</span></div>
+      </div>
+    </a>
+
+    <a class="game-card" id="game-herd" href="herd.html">
+      <div class="icon">🦆</div>
+      <div>
+        <h2>เป็ดฝูงเดียวกัน</h2>
+        <div class="muted small">ตอบคำถามพร้อมกันแบบลับ ๆ ตอบให้เหมือนคนส่วนใหญ่ แต่อย่าเป็นลูกเป็ดขี้เหร่ที่ตอบแหวกอยู่คนเดียว!</div>
+        <div class="tags"><span class="tag">👥 4–20 คน</span><span class="tag">⏱️ 15–30 นาที</span><span class="tag">📚 คำถาม 80 ข้อ + เพิ่มเอง</span><span class="tag">🎯 เป้าหมาย 8 คะแนน</span></div>
+      </div>
+    </a>
+
+    <a class="game-card" id="game-gold" href="gold.html">
+      <div class="icon">💰</div>
+      <div>
+        <h2>ขุมทองหักหลัง</h2>
+        <div class="muted small">แก๊งนักขุดทองแบ่งสมบัติ เจรจา โหวตลับ ซุ่มโจมตี หักหลัง ใครรอดถึงท้ายได้ทอง ใครถึงเป้าก่อนชนะ!</div>
+        <div class="tags"><span class="tag">👥 6–12 คน</span><span class="tag">⏱️ 20–40 นาที</span><span class="tag">💬 มีแชทเจรจา</span><span class="tag">🤖 แอปดำเนินเกม</span></div>
       </div>
     </a>
 
